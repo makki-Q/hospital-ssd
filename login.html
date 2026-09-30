@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>Patient login | Global Hospitals</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="login">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Global Hospitals home">
+      <span class="brand-mark" aria-hidden="true">GH</span>
+      <span class="brand-name">Global Hospitals<small>Patient care</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#care">Our care</a>
+      <a href="login.html" aria-current="page">Patient login</a>
+    </nav>
+  </header>
+
+  <main class="entry-layout">
+    <section class="entry-image" aria-label="Patient care">
+      <img src="hospital.jpg" alt="Hospital corridor">
+      <div class="entry-image-copy"><p class="eyebrow">Global Hospitals</p><h1>Your care,<br>in one place.</h1></div>
+    </section>
+    <section class="entry-content">
+      <p class="eyebrow eyebrow-dark">Patient access</p>
+      <h2>Welcome back.</h2>
+      <p class="entry-intro">Sign in to continue to the appointment prototype.</p>
+      <form class="form-stack" id="login-form">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="password">Password</label>
+        <div class="password-field">
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required>
+          <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+        </div>
+        <button class="button button-dark form-submit" type="submit">Continue to appointments <span aria-hidden="true">&#8594;</span></button>
+        <p class="form-status" id="login-status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="demo-note form-note">Demo mode: use a made-up email and password. Nothing is sent to a server or saved.</p>
+      <a class="back-link" href="index.html">&#8592; Back to home</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html">Global Hospitals</a>
+    <p>Patient appointment prototype</p>
+    <p class="demo-note">Demonstration only. Do not enter real health information.</p>
+  </footer>
+  <script src="prototype.js"></script>
+</body>
+</html>

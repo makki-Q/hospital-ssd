@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>Appointments | Global Hospitals</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="appointments">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Global Hospitals home">
+      <span class="brand-mark" aria-hidden="true">GH</span>
+      <span class="brand-name">Global Hospitals<small>Patient care</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="appointments.html" aria-current="page">Appointments</a>
+      <button class="nav-logout" id="logout-button" type="button">Sign out</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-main">
+    <section class="dashboard-heading">
+      <div><p class="eyebrow eyebrow-dark">Patient area</p><h1>Your appointments</h1><p>Choose a department and a time that works for you.</p></div>
+      <span class="demo-pill">Prototype</span>
+    </section>
+
+    <div class="dashboard-grid">
+      <section class="booking-section" aria-labelledby="booking-title">
+        <div class="subheading"><p class="eyebrow eyebrow-dark">New request</p><h2 id="booking-title">Request an appointment</h2></div>
+        <form id="appointment-form" class="form-stack">
+          <label for="specialty">Department</label>
+          <select id="specialty" name="specialty" required>
+            <option value="" selected disabled>Select a department</option>
+            <option value="Cardiology">Cardiology</option>
+            <option value="General Medicine">General Medicine</option>
+            <option value="Pediatrics">Pediatrics</option>
+          </select>
+          <label for="doctor">Doctor</label>
+          <select id="doctor" name="doctor" required disabled>
+            <option value="" selected disabled>Choose a department first</option>
+          </select>
+          <label for="fee">Consultation fee</label>
+          <input id="fee" name="fee" type="text" value="Select a doctor" readonly aria-readonly="true">
+          <div class="form-row">
+            <div><label for="date">Preferred date</label><input id="date" name="date" type="date" required></div>
+            <div><label for="time">Preferred time</label><select id="time" name="time" required><option value="" selected disabled>Select a time</option><option>8:00 AM</option><option>10:00 AM</option><option>12:00 PM</option><option>2:00 PM</option><option>4:00 PM</option></select></div>
+          </div>
+          <button class="button button-dark form-submit" type="submit">Request appointment <span aria-hidden="true">&#8594;</span></button>
+          <p class="form-status" id="appointment-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="history-section" aria-labelledby="history-title">
+        <div class="subheading"><p class="eyebrow eyebrow-dark">Your visit list</p><h2 id="history-title">Appointment requests</h2></div>
+        <ul class="appointment-list" id="appointment-list" aria-live="polite"></ul>
+        <p class="empty-state" id="empty-state">No requests yet. Your appointments will appear here.</p>
+      </section>
+    </div>
+    <p class="dashboard-disclaimer">Demo data stays in this browser tab only. This prototype is not connected to the hospital database.</p>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html">Global Hospitals</a>
+    <p>Patient appointment prototype</p>
+    <p class="demo-note">Demonstration only. Do not enter real health information.</p>
+  </footer>
+  <script src="prototype.js"></script>
+</body>
+</html>

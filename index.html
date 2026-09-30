@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>Global Hospitals | Patient care</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Global Hospitals home">
+      <span class="brand-mark" aria-hidden="true">GH</span>
+      <span class="brand-name">Global Hospitals<small>Patient care</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="#care">Our care</a>
+      <a href="login.html">Patient login</a>
+      <a class="nav-action" href="login.html">Book an appointment</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img class="hero-image" src="hospital.jpg" alt="A clean, quiet hospital corridor">
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Patient services</p>
+        <h1>Global Hospitals</h1>
+        <p class="hero-lede">Care coordination, made simpler.</p>
+        <p class="hero-detail">Find a doctor, request a visit, and keep your appointment details together in one place.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="login.html">Continue as a patient</a>
+          <a class="text-link" href="#care">Explore patient services <span aria-hidden="true">&#8595;</span></a>
+        </div>
+      </div>
+      <p class="hero-caption">A patient-first hospital service prototype</p>
+    </section>
+
+    <section class="care-section" id="care">
+      <div class="section-heading">
+        <p class="eyebrow eyebrow-dark">For patients</p>
+        <h2>Your next step, clearly laid out.</h2>
+      </div>
+      <div class="care-list">
+        <article class="care-item">
+          <span class="care-number">01</span>
+          <div><h3>Choose a specialist</h3><p>Browse a short list of departments and available doctors.</p></div>
+        </article>
+        <article class="care-item">
+          <span class="care-number">02</span>
+          <div><h3>Request a visit</h3><p>Select a suitable date and appointment time.</p></div>
+        </article>
+        <article class="care-item">
+          <span class="care-number">03</span>
+          <div><h3>Review your visits</h3><p>See appointment requests in your patient view.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="next-step">
+      <div>
+        <p class="eyebrow">Patient access</p>
+        <h2>Start with your next appointment.</h2>
+      </div>
+      <a class="button button-dark" href="login.html">Go to patient login <span aria-hidden="true">&#8594;</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html">Global Hospitals</a>
+    <p>Patient appointment prototype</p>
+    <p class="demo-note">Demonstration only. Do not enter real health information.</p>
+  </footer>
+  <script src="prototype.js"></script>
+</body>
+</html>
