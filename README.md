@@ -1,5 +1,24 @@
 # Global Hospitals Public Prototype
 
+This is a static, browser-only patient appointment prototype. It does not connect to the PHP/MySQL system or store real account or health information. Use made-up demo credentials only.
+
+## Live demo
+
+https://makki-q.github.io/hospital-ssd/
+
+GitHub Pages publishes this site from the `main` branch at the repository root. The first deployment may take a few minutes; check the Actions tab for `pages build and deployment`.
+
+## Interactions
+
+- Demo patient sign-in and sign-out
+- Password show/hide
+- Department-based doctor filtering and fee display
+- Future-date validation and session-only appointment requests
+
+## Safety
+
+This repository should contain only the static prototype files. Do not upload the parent PHP project, SQL dump, database credentials, real patient records, or real login details.# Global Hospitals Public Prototype
+
 This folder is a static, browser-only version of the patient prototype for free hosting on GitHub Pages. It is intentionally separate from the PHP/MySQL project. It contains no database export, patient records, backend code, or real authentication.
 
 ## Local test
