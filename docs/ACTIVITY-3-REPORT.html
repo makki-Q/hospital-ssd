@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development Activity 3 - Parallel Module Development and Integration</title>
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+<div class="page">
+<h1>Development Activity 3 &ndash; Parallel Module Development and Integration</h1>
+<p class="meta"><strong>Project Name:</strong> Global Hospitals &ndash; Hospital Management System<br>
+<strong>Group Members:</strong> M. Makki (22F-3631), Ali Anjum (22F-3734)<br>
+<strong>Module 1:</strong> Patient Registration (<code>register.html</code>) &nbsp;&middot;&nbsp; <strong>Module 2:</strong> Patient Records Search (<code>records.html</code>)<br>
+<strong>Live / local:</strong> https://makki-q.github.io/hospital-ssd/ &nbsp;(local: open <code>index.html</code>)</p>
+
+<p class="note">Both modules were added to the existing Activity 2 role-based prototype (Patient and Doctor). They are staff (doctor) pages, so they reuse the Activity 2 login, role guard, Access Denied page, phone masking and log out. Shared logic is in <code>modules.js</code>; shared styling is in <code>styles.css</code>.</p>
+
+<h2>Part 1 &ndash; Selected Modules</h2>
+<table>
+<tr><th style="width:22%">Module</th><th>Responsibility</th></tr>
+<tr><td>Module 1 &ndash; Patient Registration</td><td>Hospital staff register a new patient (name, age, phone, department, reason for visit). The system validates the details, rejects duplicates, issues a reference number (PT-xxxx), and shows the new patient under <em>Recent registrations</em>.</td></tr>
+<tr><td>Module 2 &ndash; Patient Records</td><td>Hospital staff view all sample and newly registered patients, search by name or reference number, filter by department, and open each record&rsquo;s details (phone masked).</td></tr>
+</table>
+
+<h2>Part 2 &ndash; Member 1: Module 1 (Patient Registration)</h2>
+<p><strong>Responsible group member:</strong> M. Makki (22F-3631)</p>
+<table>
+<tr><th style="width:26%">Requirement</th><th>Implementation</th></tr>
+<tr><td>User interface</td><td>Two-column page: <em>Patient details</em> form and <em>Recent registrations</em> list, in the same design as the dashboards.</td></tr>
+<tr><td>Primary function</td><td>Register a patient and receive a reference number (PT-xxxx).</td></tr>
+<tr><td>Input validation rule</td><td>Name 3&ndash;60 letters (no digits or symbols such as <code>&lt;</code>); age a whole number 0&ndash;120; phone 11 digits starting with 03; department required; reason 5&ndash;120 characters; the same name and phone cannot be registered twice.</td></tr>
+<tr><td>JavaScript interaction</td><td>The submit handler validates every field, shows a red error or a green success message, adds the patient to the list and to session storage, and resets the form.</td></tr>
+<tr><td>Data display</td><td>The 3 most recent registrations are shown, newest first; the new patient also appears on the Records page.</td></tr>
+</table>
+
+<h2>Part 3 &ndash; Member 2: Module 2 (Patient Records)</h2>
+<p><strong>Responsible group member:</strong> Ali Anjum (22F-3734)</p>
+<table>
+<tr><th style="width:26%">Requirement</th><th>Implementation</th></tr>
+<tr><td>User interface</td><td>Search box, department filter and Clear button above a list of patient records with a result counter.</td></tr>
+<tr><td>Primary function</td><td>View and search sample and newly registered patients.</td></tr>
+<tr><td>Validation / search rule</td><td>Search matches the patient name or reference number (not case-sensitive), at most 40 characters; department filter can be combined with the search.</td></tr>
+<tr><td>JavaScript interaction</td><td>Live search while typing, department filter, Clear button, &ldquo;View details / Hide details&rdquo; toggle, &ldquo;X of Y records&rdquo; counter, and an empty-state message.</td></tr>
+<tr><td>Data display</td><td>Sample records (PT-1001 to PT-1003) plus any patient registered in Module 1, read from session storage.</td></tr>
+</table>
+
+<h2>Part 4 &ndash; Integration</h2>
+<ul>
+<li>Both modules are in the same project folder and share <code>styles.css</code>, <code>prototype.js</code> and <code>modules.js</code>.</li>
+<li>They are linked from the doctor dashboard (top navigation and the quick-action buttons) and from each other.</li>
+<li>They use the Activity 2 session and permission table: two new doctor permissions, <code>registerPatient</code> and <code>viewPatientRecords</code>, were added, and <code>register</code> and <code>records</code> were added to the page-role table.</li>
+<li>Headings, navigation, buttons, fonts and colours match the existing pages.</li>
+</ul>
+<table>
+<tr><th>Integration checklist</th><th style="width:14%">Result</th></tr>
+<tr><td>Module 1 opens and works correctly</td><td class="pass">Done</td></tr>
+<tr><td>Module 2 opens and works correctly</td><td class="pass">Done</td></tr>
+<tr><td>Both modules are accessible through the project interface (doctor dashboard)</td><td class="pass">Done</td></tr>
+<tr><td>Navigation between pages works locally</td><td class="pass">Done</td></tr>
+<tr><td>Both modules follow a consistent design</td><td class="pass">Done</td></tr>
+<tr><td>Existing functionality from Activities 1 and 2 still works (login, booking, cancel, prescriptions, Access Denied, log out)</td><td class="pass">Done</td></tr>
+</table>
+
+<h2>Part 5 &ndash; Testing</h2>
+<h3>Module 1 &ndash; Patient Registration</h3>
+<table>
+<tr><th>Test case</th><th>Expected result</th><th>Actual result</th></tr>
+<tr><td>Submit valid details (Bilal Ahmed, 29, 03451234567, Cardiology, &ldquo;Heart check-up&rdquo;)</td><td>The action succeeds</td><td class="pass">Pass &ndash; &ldquo;Registered successfully. Reference number: PT-1004&rdquo;; shown at the top of Recent registrations</td></tr>
+<tr><td>Leave the required fields empty</td><td>The system prevents submission or displays an error</td><td class="pass">Pass &ndash; &ldquo;Enter a full name (3-60 letters, no digits).&rdquo;; nothing added</td></tr>
+<tr><td>Invalid age (&ldquo;abc&rdquo;) / invalid phone (&ldquo;12345&rdquo;)</td><td>Error message</td><td class="pass">Pass &ndash; age and phone errors shown</td></tr>
+<tr><td>Register the same patient again (&ldquo;bilal ahmed&rdquo;, same phone)</td><td>Duplicate rejected</td><td class="pass">Pass &ndash; &ldquo;This patient is already registered.&rdquo;</td></tr>
+</table>
+<h3>Module 2 &ndash; Patient Records</h3>
+<table>
+<tr><th>Test case</th><th>Expected result</th><th>Actual result</th></tr>
+<tr><td>Open Records after registering a patient</td><td>New patient listed</td><td class="pass">Pass &ndash; &ldquo;4 of 4 records&rdquo;, Bilal Ahmed (PT-1004) listed</td></tr>
+<tr><td>Search longer than 40 characters</td><td>Error message</td><td class="pass">Pass &ndash; &ldquo;Search is limited to 40 characters.&rdquo;</td></tr>
+<tr><td>Search &ldquo;PT-1002&rdquo;, then filter Cardiology</td><td>The interface updates appropriately</td><td class="pass">Pass &ndash; 1 result (Hassan Raza); Cardiology shows 2 of 4</td></tr>
+<tr><td>Search &ldquo;zzzz&rdquo;; then Clear; then View details</td><td>Empty state; full list; details shown</td><td class="pass">Pass &ndash; &ldquo;No records match&rdquo;; 4 of 4; phone shown masked (03&bull;&bull;&bull;&bull;&bull;4567)</td></tr>
+</table>
+<h3>Integrated project</h3>
+<table>
+<tr><th>Test case</th><th>Expected result</th><th>Actual result</th></tr>
+<tr><td>Open <code>records.html</code> without signing in</td><td>Redirect to login</td><td class="pass">Pass</td></tr>
+<tr><td>Sign in as the patient, open <code>register.html</code> / <code>records.html</code></td><td>Access Denied, no records loaded</td><td class="pass">Pass &ndash; &ldquo;This page is only for doctors.&rdquo;; 0 records in the page</td></tr>
+<tr><td>Sign in as the doctor and use the dashboard links</td><td>Both modules open</td><td class="pass">Pass</td></tr>
+<tr><td>Activity 2 features after integration (book, cancel, prescribe, patient calls <code>writePrescription</code> from console)</td><td>Still work; console call refused</td><td class="pass">Pass &ndash; &ldquo;Access Denied: only a doctor can write prescriptions.&rdquo;</td></tr>
+</table>
+
+<p><strong>Module 1 issue discovered:</strong> the name was read with <code>form.name.value</code>. On a form, <code>form.name</code> is the form&rsquo;s own <code>name</code> attribute, not the &ldquo;Full name&rdquo; input, so every valid name was rejected. <strong>Correction:</strong> the field is read with <code>document.getElementById('name')</code>.</p>
+<p><strong>Module 2 issue discovered:</strong> any signed-in user, including a patient, could open the Records page and see every patient&rsquo;s full phone number. This broke the Activity 2 rule that doctors see masked numbers and patients see only their own data. <strong>Correction:</strong> the page now requires the doctor permission <code>viewPatientRecords</code>, and phone numbers are masked.</p>
+<p><strong>Integration issue and correction:</strong> the modules first had their own session check (a fixed <code>'active'</code> value), which does not match the Activity 2 session (user ID and timestamps), so signed-in doctors were sent back to the login page. The modules now use the shared guard (<code>GlobalHospitalsDemo.currentUser()</code> and <code>can()</code>) from <code>prototype.js</code>.</p>
+
+<h2>Part 6 &ndash; Security-Aware Development</h2>
+<table>
+<tr><th style="width:12%">Module</th><th>Possible misuse or problem</th><th>Proposed response (implemented)</th></tr>
+<tr><td>Module 1</td><td>Incomplete or unexpected values (e.g. HTML or script in the name), duplicate registrations, or a non-staff user registering patients</td><td>Strict validation rules and a duplicate check; output written with <code>textContent</code> so HTML is never run; page and submit handler both require the doctor permission <code>registerPatient</code>.</td></tr>
+<tr><td>Module 2</td><td>Private patient data (phone, reason for visit) viewed by someone who should not see it; very long or unexpected search input</td><td>Page restricted to the doctor role (patients get Access Denied and no data is loaded); phone numbers masked; search limited to 40 characters.</td></tr>
+</table>
+<p>Frontend validation alone cannot enforce security: anyone can edit the JavaScript in their browser. In the PHP/MySQL version these checks must also run on the server.</p>
+
+<h2>Submission Summary</h2>
+<table>
+<tr><th style="width:30%">Item</th><th>Value</th></tr>
+<tr><td>Project Name</td><td>Global Hospitals &ndash; Hospital Management System</td></tr>
+<tr><td>Group Members</td><td>M. Makki (22F-3631), Ali Anjum (22F-3734)</td></tr>
+<tr><td>Module 1</td><td>Patient Registration &ndash; validated registration with PT-xxxx reference numbers and duplicate check</td></tr>
+<tr><td>Module 2</td><td>Patient Records &ndash; live search, department filter, Clear, expandable masked details, result counter</td></tr>
+<tr><td>JavaScript interactions</td><td>1. Registration form validation with success and error feedback and a live update of the list<br>2. Live search and filter of patient records with a details toggle</td></tr>
+<tr><td>One problem discovered</td><td>Patients could open the Records page and see every patient&rsquo;s phone number</td></tr>
+<tr><td>How it was corrected</td><td>Doctor-only permission on the page and in the code, plus phone masking</td></tr>
+</table>
+
+<h2>Screenshots</h2>
+<div class="shots">
+<figure><img src="screenshots/05-doctor-dashboard-with-module-links.png" alt="Doctor dashboard"><figcaption>Doctor dashboard linking to both modules</figcaption></figure>
+<figure><img src="screenshots/06-module1-validation-error.png" alt="Validation error"><figcaption>Module 1 &ndash; empty form rejected</figcaption></figure>
+<figure><img src="screenshots/07-module1-registered-success.png" alt="Registration success"><figcaption>Module 1 &ndash; registered, PT-1004</figcaption></figure>
+<figure><img src="screenshots/08-module1-duplicate-rejected.png" alt="Duplicate rejected"><figcaption>Module 1 &ndash; duplicate rejected</figcaption></figure>
+<figure><img src="screenshots/09-module2-all-records.png" alt="All records"><figcaption>Module 2 &ndash; all records, including the new patient</figcaption></figure>
+<figure><img src="screenshots/10-module2-filter-and-details.png" alt="Filter and details"><figcaption>Module 2 &ndash; Cardiology filter and masked details</figcaption></figure>
+<figure><img src="screenshots/11-module2-search-by-reference.png" alt="Search by reference"><figcaption>Module 2 &ndash; search by reference number</figcaption></figure>
+<figure><img src="screenshots/04-access-denied-patient-opens-register.png" alt="Access denied"><figcaption>Patient opening a module &ndash; Access Denied</figcaption></figure>
+</div>
+
+<p class="footer">Development Activity 3 &ndash; Parallel Module Development and Integration &middot; Global Hospitals</p>
+</div>
+</body>
+</html>

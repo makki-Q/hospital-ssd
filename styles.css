@@ -224,3 +224,17 @@ h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.08; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Activity 3 modules */
+.form-status.is-error { color: #b3361c; font-weight: 700; }
+.form-status.is-success { color: var(--teal-dark); font-weight: 700; }
+.toolbar { display: grid; grid-template-columns: 2fr 1fr auto; gap: 16px; align-items: end; padding-top: 8px; }
+.toolbar .button { min-height: 48px; }
+.result-count { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+.link-button { border: 0; background: none; color: var(--teal-dark); text-decoration: underline; cursor: pointer; white-space: nowrap; }
+.patient-detail { margin-top: 6px !important; color: var(--ink) !important; }
+.records-section { padding-top: 34px; }
+@media (max-width: 760px) { .toolbar { grid-template-columns: 1fr; } }
+
+/* Activity 4 failure handling: storage warning */
+.storage-warning { margin: 0 0 24px; padding: 12px 16px; color: #7a4a00; background: #fff4dc; border: 1px solid #e9c77d; border-radius: 3px; font-size: 14px; }

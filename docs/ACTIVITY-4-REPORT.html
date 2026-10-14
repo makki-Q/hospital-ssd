@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development Activity 4 - Dependency Mapping and Failure Analysis</title>
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+<div class="page">
+<h1>Development Activity 4 &ndash; Dependency Mapping and Failure Analysis</h1>
+<p class="meta"><strong>Roll No:</strong> 22F-3631 (M. Makki) &nbsp;&middot;&nbsp; <strong>Group:</strong> M. Makki (22F-3631), Ali Anjum (22F-3734)<br>
+<strong>Project:</strong> Global Hospitals &ndash; Hospital Management System (static browser prototype, Activities 1&ndash;3 integrated; data kept in <code>sessionStorage</code>)</p>
+
+<p class="note">This analysis is based on the final integrated prototype: the Activity 2 role-based login (Patient and Doctor) plus the two Activity 3 modules. The doctor and fee list is hard-coded inside C3, and the demo user accounts are hard-coded inside C1, so neither is treated as a separate component.</p>
+
+<h2>Part 1 &ndash; System Components</h2>
+<table>
+<tr><th style="width:8%">Symbol</th><th style="width:32%">Component Name</th><th>Main Responsibility</th></tr>
+<tr><td>C1</td><td>Login &amp; Demo Accounts<br><code>login.html</code>, login code in <code>prototype.js</code></td><td>Holds the demo user accounts (salted SHA-256 password hashes and roles), checks the entered email and password, and starts a session for the matching user.</td></tr>
+<tr><td>C2</td><td>Session &amp; Role Guard<br><code>prototype.js</code> (<code>currentUser</code>, <code>can</code>, <code>pageRoles</code>)</td><td>Runs at the top of every protected page. Reads the session, looks up the user and role, expires idle sessions after 15 minutes, shows <em>Access Denied</em> to the wrong role, and clears the session on log out.</td></tr>
+<tr><td>C3</td><td>Patient Dashboard<br><code>appointments.html</code></td><td>Lets a patient book an appointment (department, doctor, fee, future date), view and cancel their own appointments, read their prescriptions, and see their own details.</td></tr>
+<tr><td>C4</td><td>Doctor Dashboard<br><code>doctor.html</code></td><td>Shows a doctor only the appointments booked with them (with masked phone numbers), searches a patient by contact number, writes prescriptions, and cancels assigned appointments.</td></tr>
+<tr><td>C5</td><td>Patient Registration Module<br><code>register.html</code>, <code>modules.js</code></td><td>Staff-only. Validates new patient details, rejects duplicates, and issues a reference number (PT-xxxx).</td></tr>
+<tr><td>C6</td><td>Patient Records Module<br><code>records.html</code>, <code>modules.js</code></td><td>Staff-only. Lists, searches and filters sample and newly registered patients, with expandable (masked) details.</td></tr>
+<tr><td>C7</td><td>Browser Session Storage</td><td>Holds the session, the appointment list (with prescriptions), and the registered patient list for the current browser tab.</td></tr>
+</table>
+
+<h2>Part 2 &ndash; Direct Dependencies</h2>
+<p>C5 and C6 do not depend on each other: a newly registered patient appears in Records only because both use C7. In the same way, C3 and C4 share appointments and prescriptions only through C7. C1 does not need C2 to sign a user in (it only uses C2 to skip the form when someone is already signed in).</p>
+<table>
+<tr><th style="width:24%">Component</th><th style="width:16%">Directly Depends On</th><th>Reason</th></tr>
+<tr><td>C1 Login &amp; Demo Accounts</td><td>C7</td><td>Must write the new session (user ID and timestamps) into storage. If the write fails it now shows &ldquo;Sign-in is unavailable&rdquo; instead of continuing.</td></tr>
+<tr><td>C2 Session &amp; Role Guard</td><td>C1, C7</td><td>Reads the session from C7. Takes the user&rsquo;s name and role from the user records in C1 (never from the session), and sends visitors who are not signed in to C1.</td></tr>
+<tr><td>C3 Patient Dashboard</td><td>C2, C7</td><td>Opens only after the guard confirms a <em>patient</em>; saves and reloads appointments from C7.</td></tr>
+<tr><td>C4 Doctor Dashboard</td><td>C2, C7</td><td>Opens only after the guard confirms a <em>doctor</em>; reads appointments and saves prescriptions and cancellations in C7.</td></tr>
+<tr><td>C5 Patient Registration</td><td>C2, C7</td><td>Opens only for a doctor (permission <code>registerPatient</code>); reads the patient list for the duplicate check and writes new patients to C7.</td></tr>
+<tr><td>C6 Patient Records</td><td>C2, C7</td><td>Opens only for a doctor (permission <code>viewPatientRecords</code>); reads the patient list from C7 to display and search.</td></tr>
+<tr><td>C7 Browser Session Storage</td><td>None</td><td>Provided by the browser; it does not need any project component.</td></tr>
+</table>
+
+<h2>Part 3 &ndash; Dependency Matrix</h2>
+<p>Rows are the components that depend on others; columns are the components they depend on. 1 = direct dependency.</p>
+<table class="matrix">
+<tr><th>Row / Column</th><th>C1</th><th>C2</th><th>C3</th><th>C4</th><th>C5</th><th>C6</th><th>C7</th></tr>
+<tr><th>C1 Login</th><td class="diag">0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="one">1</td></tr>
+<tr><th>C2 Guard</th><td class="one">1</td><td class="diag">0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="one">1</td></tr>
+<tr><th>C3 Patient Dash.</th><td>0</td><td class="one">1</td><td class="diag">0</td><td>0</td><td>0</td><td>0</td><td class="one">1</td></tr>
+<tr><th>C4 Doctor Dash.</th><td>0</td><td class="one">1</td><td>0</td><td class="diag">0</td><td>0</td><td>0</td><td class="one">1</td></tr>
+<tr><th>C5 Registration</th><td>0</td><td class="one">1</td><td>0</td><td>0</td><td class="diag">0</td><td>0</td><td class="one">1</td></tr>
+<tr><th>C6 Records</th><td>0</td><td class="one">1</td><td>0</td><td>0</td><td>0</td><td class="diag">0</td><td class="one">1</td></tr>
+<tr><th>C7 Storage</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="diag">0</td></tr>
+<tr><th>Column total</th><td>1</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>6</td></tr>
+</table>
+<p>Column totals show how many components depend directly on each one: C7 = 6, C2 = 4, C1 = 1, all others 0. Total: 7 components, 11 direct dependencies.</p>
+
+<h2>Part 4 &ndash; Failure Scenarios</h2>
+<h3>Failure Scenario 1 &ndash; C7 Browser Session Storage fails</h3>
+<p>Examples: site data is blocked by browser settings, the storage quota is full, or the stored JSON is corrupted.</p>
+<p><strong>Directly dependent components:</strong> C1, C2, C3, C4, C5, C6.<br>
+<strong>Indirect effects:</strong> none beyond these, because every other component already depends on C7 directly.</p>
+<p><strong>Functions disrupted or degraded:</strong></p>
+<ul>
+<li>Sign-in cannot be kept between pages (C1), so the guard (C2) treats every visitor as signed out.</li>
+<li>Appointments, cancellations and prescriptions cannot be saved or shared between the patient and the doctor (C3, C4).</li>
+<li>New patients cannot be saved, so they do not reach the Records page (C5, C6).</li>
+<li>Before this activity, corrupted data made <code>JSON.parse</code> throw while the page loaded, which left a broken page.</li>
+</ul>
+<p><strong>Still working:</strong> the home page, the password show/hide control, doctor and fee filtering, all form validation, and searching the built-in sample records.</p>
+
+<h3>Failure Scenario 2 &ndash; C1 Login &amp; Demo Accounts fails</h3>
+<p>Examples: <code>login.html</code> is missing or broken, Web Crypto is unavailable (page opened over plain <code>http://</code> on another host), or the user records are damaged.</p>
+<p><strong>Directly dependent components:</strong> C2 (needs the user records and uses the login page as its redirect target).<br>
+<strong>Indirect effects:</strong> C3, C4, C5 and C6 through C2. They are all protected by the guard, and nobody can pass the guard without a session and a valid user record from C1.</p>
+<p><strong>Functions disrupted or degraded:</strong></p>
+<ul>
+<li>No new session can start, so booking, the doctor dashboard, registration and records are unreachable for new visitors.</li>
+<li>Redirects from the guard and from <em>Log out</em> lead to a broken page.</li>
+<li>If the user records themselves are damaged, even existing sessions fail, because C2 reads the role from C1.</li>
+</ul>
+<p><strong>Still working:</strong> the public home page. C7 is unaffected because it does not depend on C1.</p>
+
+<h2>Part 5 &ndash; Critical Component</h2>
+<p><strong>Selected component:</strong> C7 Browser Session Storage.<br>
+<strong>Directly dependent components:</strong> C1, C2, C3, C4, C5, C6 (all 6 other components).</p>
+<p><strong>Why its failure has a large impact:</strong> it is the only place where the session, the appointments and prescriptions, and the patient list are kept. Every page reads from or writes to it, so its failure affects login, access control and all four working pages at once. It also has no backup, because the data disappears when the tab is closed.</p>
+<p><strong>Second most critical:</strong> C2 Session &amp; Role Guard (4 dependents). It is the single control point for access to patient data. It is designed to <em>fail closed</em>: protected content is hidden in the HTML (<code>hidden</code>) and is only shown after the guard approves the user, so if the guard script fails, no patient data is displayed.</p>
+
+<h2>Part 6 &ndash; Failure-Handling Strategy</h2>
+<p><strong>Component that may fail:</strong> C7 Browser Session Storage.</p>
+<p><strong>Proposed strategy (now implemented in the prototype):</strong></p>
+<ul>
+<li>Every storage access goes through two helpers in <code>prototype.js</code>, <code>readJSON()</code> and <code>writeJSON()</code>, which wrap the call in <code>try/catch</code> and validate the data (for example, the appointment list must be an array, and each patient must have a reference number, name and phone).</li>
+<li>If storage is blocked or the data is invalid, the page falls back to the built-in sample data and an in-memory copy, and shows a clear message: <em>&ldquo;Storage is unavailable or its data was damaged, so sample data is shown. Changes will not be saved after you leave this page.&rdquo;</em></li>
+<li>If the session itself cannot be stored, the login page says that sign-in is unavailable instead of sending the user around a redirect loop.</li>
+<li>Corrupted appointment data is replaced with fresh sample data, so one bad value does not break the other pages.</li>
+</ul>
+<p><strong>How it reduces the impact:</strong> a storage problem no longer crashes the page. Users see a safe, informative message instead of a blank or broken screen, and the warning is also written to the console so the failure is visible (and could be logged for monitoring). In the planned PHP/MySQL version, the same idea extends to a database backup and a retry queue for writes.</p>
+<p><strong>Tested:</strong> the stored patient list was replaced with <code>{corrupted</code> and the Records page was reloaded. The page opened normally with the warning and the 3 sample records, with no JavaScript errors (see screenshot <code>12-activity4-storage-failure-handled.png</code>).</p>
+<p><strong>Would the whole system stop?</strong> No. The home page, password toggle, doctor and fee filtering, form validation and record search continue to work. Bookings and registrations work for the current page view only. Sign-in is the one function that cannot be fully kept, because the session must survive page changes; the login page now says so clearly.</p>
+
+<h2>Part 7 &ndash; Dependency Graph</h2>
+<p>Arrows point from a component to the component it depends on. The 11 edges match the matrix: C1&rarr;C7, C2&rarr;C1, C2&rarr;C7, C3&rarr;C2, C3&rarr;C7, C4&rarr;C2, C4&rarr;C7, C5&rarr;C2, C5&rarr;C7, C6&rarr;C2, C6&rarr;C7.</p>
+<svg class="graph" viewBox="0 0 900 470" role="img" aria-label="Dependency graph of the seven components">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3c5a56"/></marker>
+  </defs>
+  <style>
+    .box { fill: #eef4f1; stroke: #0f7168; stroke-width: 1.5; }
+    .crit { fill: #fff4dc; stroke: #b07a12; stroke-width: 2; }
+    .t { font: 600 14px "Segoe UI", Arial, sans-serif; fill: #18302e; }
+    .s { font: 11.5px "Segoe UI", Arial, sans-serif; fill: #5f716e; }
+    .e { fill: none; stroke: #3c5a56; stroke-width: 1.4; marker-end: url(#arrow); }
+  </style>
+  <!-- edges: modules -> C2 -->
+  <line class="e" x1="340" y1="68" x2="262" y2="170"/>
+  <line class="e" x1="340" y1="153" x2="262" y2="186"/>
+  <line class="e" x1="340" y1="238" x2="262" y2="202"/>
+  <line class="e" x1="340" y1="323" x2="262" y2="218"/>
+  <!-- edges: modules -> C7 -->
+  <line class="e" x1="560" y1="68" x2="638" y2="170"/>
+  <line class="e" x1="560" y1="153" x2="638" y2="186"/>
+  <line class="e" x1="560" y1="238" x2="638" y2="202"/>
+  <line class="e" x1="560" y1="323" x2="638" y2="218"/>
+  <!-- C2 -> C1, C2 -> C7, C1 -> C7 -->
+  <line class="e" x1="150" y1="236" x2="150" y2="378"/>
+  <path class="e" d="M150,150 V14 H755 V148"/>
+  <path class="e" d="M260,412 H755 V238"/>
+  <!-- nodes -->
+  <rect class="box" x="340" y="40" width="220" height="56" rx="6"/><text class="t" x="354" y="64">C3 Patient Dashboard</text><text class="s" x="354" y="82">Book, view, cancel, prescriptions</text>
+  <rect class="box" x="340" y="125" width="220" height="56" rx="6"/><text class="t" x="354" y="149">C4 Doctor Dashboard</text><text class="s" x="354" y="167">Assigned list, search, prescribe</text>
+  <rect class="box" x="340" y="210" width="220" height="56" rx="6"/><text class="t" x="354" y="234">C5 Patient Registration</text><text class="s" x="354" y="252">Validate, add, PT-xxxx reference</text>
+  <rect class="box" x="340" y="295" width="220" height="56" rx="6"/><text class="t" x="354" y="319">C6 Patient Records</text><text class="s" x="354" y="337">Search, filter, view details</text>
+  <rect class="box" x="40" y="150" width="220" height="86" rx="6"/><text class="t" x="54" y="178">C2 Session &amp; Role Guard</text><text class="s" x="54" y="198">Checks session + role on every</text><text class="s" x="54" y="214">protected page; Access Denied</text>
+  <rect class="box" x="40" y="380" width="220" height="64" rx="6"/><text class="t" x="54" y="406">C1 Login &amp; Demo Accounts</text><text class="s" x="54" y="425">Hashed passwords, starts session</text>
+  <rect class="crit" x="640" y="150" width="230" height="86" rx="6"/><text class="t" x="654" y="178">C7 Browser Session Storage</text><text class="s" x="654" y="198">Session, appointments,</text><text class="s" x="654" y="214">patients &middot; most critical (6 in)</text>
+</svg>
+<p>Every path ends at C7. C3&ndash;C6 each point to C2 (access check) and C7 (data); C2 points to C1 and C7; C1 points to C7.</p>
+
+<h2>Final Reflection</h2>
+<p>Mapping the dependencies showed me that my prototype is less independent than it looks: every page relies on the same session storage and the same guard, so one weak point can affect all of them. It also showed a security concern, because the guard and the role checks run in the browser and can be changed by anyone who edits the JavaScript, so real protection must move to the PHP server with proper authorization. Based on this analysis, I added error handling around the shared storage component and tested it with corrupted data, and I will test shared components first in future.</p>
+
+<p class="footer">Development Activity 4 &ndash; Dependency Mapping and Failure Analysis &middot; 22F-3631</p>
+</div>
+</body>
+</html>

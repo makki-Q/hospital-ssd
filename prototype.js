@@ -32,10 +32,11 @@
   // Role-based access control: each role may perform only the actions listed here.
   var permissions = {
     patient: ['bookAppointment', 'viewOwnAppointments', 'cancelOwnAppointment', 'viewOwnPrescriptions', 'viewOwnContact'],
-    doctor: ['viewAssignedAppointments', 'searchPatientByContact', 'writePrescription', 'cancelAssignedAppointment']
+    doctor: ['viewAssignedAppointments', 'searchPatientByContact', 'writePrescription', 'cancelAssignedAppointment', 'registerPatient', 'viewPatientRecords']
   };
   var dashboards = { patient: 'appointments.html', doctor: 'doctor.html' };
-  var pageRoles = { appointments: 'patient', doctor: 'doctor' };
+  // Activity 3: Patient Registration and Patient Records are staff (doctor) pages.
+  var pageRoles = { appointments: 'patient', doctor: 'doctor', register: 'doctor', records: 'doctor' };
 
   var today = new Date();
   var localToday = toDateValue(today);
@@ -60,17 +61,69 @@
     ];
   }
 
-  function loadAppointments() {
-    var stored = sessionStorage.getItem(appointmentsKey);
-    if (!stored) {
-      saveAppointments(seedAppointments());
-      return seedAppointments();
+  // Activity 4 (failure handling): every storage access goes through these helpers.
+  // If storage is blocked, full, or holds corrupted data, the page keeps working with
+  // fallback data and shows a clear warning instead of crashing.
+  var storageWarned = false;
+
+  function storageWarning() {
+    if (storageWarned) return;
+    storageWarned = true;
+    console.warn('Browser storage is unavailable or its data is invalid. Using fallback data.');
+    var show = function () {
+      var main = document.querySelector('main:not([hidden])') || document.querySelector('main');
+      if (!main || document.getElementById('storage-warning')) return;
+      var note = el('p', 'storage-warning', 'Storage is unavailable or its data was damaged, so sample data is shown. Changes will not be saved after you leave this page.');
+      note.id = 'storage-warning';
+      note.setAttribute('role', 'alert');
+      main.prepend(note);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+  }
+
+  function readJSON(key, fallback, isValid) {
+    var raw;
+    try { raw = sessionStorage.getItem(key); } catch (error) { storageWarning(); return fallback; }
+    if (raw === null) return fallback;
+    try {
+      var value = JSON.parse(raw);
+      if (!isValid || isValid(value)) return value;
+    } catch (error) { /* fall through to the warning */ }
+    storageWarning();
+    return fallback;
+  }
+
+  function writeJSON(key, value) {
+    try {
+      sessionStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (error) {
+      storageWarning();
+      return false;
     }
-    return JSON.parse(stored);
+  }
+
+  function removeKey(key) {
+    try { sessionStorage.removeItem(key); } catch (error) { /* nothing stored to remove */ }
+  }
+
+  function isList(value) { return Array.isArray(value); }
+
+  var memoryAppointments = null;
+
+  function loadAppointments() {
+    var stored = readJSON(appointmentsKey, null, isList);
+    if (stored) return stored;
+    if (!memoryAppointments) {
+      memoryAppointments = seedAppointments();
+      writeJSON(appointmentsKey, memoryAppointments);
+    }
+    return memoryAppointments;
   }
 
   function saveAppointments(appointments) {
-    sessionStorage.setItem(appointmentsKey, JSON.stringify(appointments));
+    memoryAppointments = appointments;
+    writeJSON(appointmentsKey, appointments);
   }
 
   function findPatient(id) {
@@ -98,7 +151,7 @@
     try { session = JSON.parse(sessionStorage.getItem(sessionKey)); } catch (error) { session = null; }
     if (!session || !session.userId) return null;
     if (Date.now() - session.lastActive > sessionIdleLimit) {
-      sessionStorage.removeItem(sessionKey);
+      removeKey(sessionKey);
       return null;
     }
     return session;
@@ -115,7 +168,7 @@
     var session = readSession();
     if (!session) return;
     session.lastActive = Date.now();
-    sessionStorage.setItem(sessionKey, JSON.stringify(session));
+    writeJSON(sessionKey, session);
   }
 
   function can(user, action) {
@@ -158,7 +211,16 @@
   }
 
   // Exposed so the role check can be tried from the browser console with the wrong role.
-  window.GlobalHospitalsDemo = { writePrescription: writePrescription };
+  // The Activity 3 modules (modules.js) reuse the same session, role checks and storage helpers.
+  window.GlobalHospitalsDemo = {
+    writePrescription: writePrescription,
+    currentUser: currentUser,
+    can: can,
+    deny: deny,
+    readJSON: readJSON,
+    writeJSON: writeJSON,
+    el: el
+  };
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -227,7 +289,11 @@
           password.value = '';
           return;
         }
-        sessionStorage.setItem(sessionKey, JSON.stringify({ userId: user.id, loginAt: Date.now(), lastActive: Date.now() }));
+        // If the session cannot be stored, say so instead of looping back to the login page.
+        if (!writeJSON(sessionKey, { userId: user.id, loginAt: Date.now(), lastActive: Date.now() })) {
+          status.textContent = 'Sign-in is unavailable because browser storage is blocked. Allow site data for this page and try again.';
+          return;
+        }
         window.location.replace(dashboards[user.role]);
       });
     });
@@ -250,7 +316,7 @@
   document.addEventListener('keydown', touchSession);
 
   document.getElementById('logout-button').addEventListener('click', function () {
-    sessionStorage.removeItem(sessionKey);
+    removeKey(sessionKey);
     window.location.replace('login.html');
   });
 

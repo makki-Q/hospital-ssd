@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>Register patient | Global Hospitals</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="register">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Global Hospitals home">
+      <span class="brand-mark" aria-hidden="true">GH</span>
+      <span class="brand-name">Global Hospitals<small>Doctor workspace</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="doctor.html">Doctor dashboard</a>
+      <a href="register.html" aria-current="page">Register patient</a>
+      <a href="records.html">Patient records</a>
+      <button class="nav-logout" id="logout-button" type="button">Log out</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-main" id="protected-content" hidden>
+    <section class="dashboard-heading">
+      <div><p class="eyebrow eyebrow-dark">Module 1 &middot; Staff only</p><h1>Register a patient</h1><p>Signed in as <strong id="welcome-name"></strong>. Create a patient record and receive a reference number.</p></div>
+      <span class="demo-pill">Doctor</span>
+    </section>
+    <p class="security-alert" id="security-alert" role="alert" hidden></p>
+
+    <div class="dashboard-grid">
+      <section class="booking-section" aria-labelledby="reg-title">
+        <div class="subheading"><p class="eyebrow eyebrow-dark">New patient</p><h2 id="reg-title">Patient details</h2></div>
+        <form id="register-form" class="form-stack" novalidate>
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" maxlength="60" autocomplete="off">
+          <div class="form-row">
+            <div><label for="age">Age</label><input id="age" name="age" type="text" inputmode="numeric" maxlength="3"></div>
+            <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" maxlength="11" placeholder="03001234567"></div>
+          </div>
+          <label for="department">Department</label>
+          <select id="department" name="department"><option value="" selected>Select a department</option><option>Cardiology</option><option>General Medicine</option><option>Pediatrics</option></select>
+          <label for="reason">Reason for visit</label>
+          <input id="reason" name="reason" type="text" maxlength="120">
+          <button class="button button-dark form-submit" type="submit">Register patient <span aria-hidden="true">&#8594;</span></button>
+          <p class="form-status" id="register-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="history-section" aria-labelledby="recent-title">
+        <div class="subheading"><p class="eyebrow eyebrow-dark">Latest</p><h2 id="recent-title">Recent registrations</h2></div>
+        <ul class="appointment-list" id="recent-list" aria-live="polite"></ul>
+        <p class="empty-state" id="empty-state">No patients registered yet.</p>
+        <p class="mask-note">New patients also appear on the <a href="records.html">Patient records</a> page.</p>
+      </section>
+    </div>
+    <p class="dashboard-disclaimer">Demo data stays in this browser tab only. Do not enter real health information.</p>
+  </main>
+
+  <main class="dashboard-main access-denied" id="access-denied" hidden>
+    <p class="eyebrow eyebrow-dark">Error 403</p>
+    <h1>Access Denied</h1>
+    <p id="access-denied-message">You do not have permission to open this page.</p>
+    <a class="button button-dark" id="access-denied-link" href="login.html">Go to my dashboard <span aria-hidden="true">&#8594;</span></a>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html">Global Hospitals</a>
+    <p>Patient appointment prototype</p>
+    <p class="demo-note">Demonstration only. Do not enter real health information.</p>
+  </footer>
+  <script src="prototype.js"></script>
+  <script src="modules.js"></script>
+</body>
+</html>
