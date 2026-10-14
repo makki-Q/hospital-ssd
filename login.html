@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f7f2">
-  <title>Patient login | Global Hospitals</title>
+  <title>Sign in | Global Hospitals</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="login">
@@ -17,7 +17,7 @@
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="index.html#care">Our care</a>
-      <a href="login.html" aria-current="page">Patient login</a>
+      <a href="login.html" aria-current="page">Sign in</a>
     </nav>
   </header>
 
@@ -27,21 +27,21 @@
       <div class="entry-image-copy"><p class="eyebrow">Global Hospitals</p><h1>Your care,<br>in one place.</h1></div>
     </section>
     <section class="entry-content">
-      <p class="eyebrow eyebrow-dark">Patient access</p>
+      <p class="eyebrow eyebrow-dark">Patient and doctor access</p>
       <h2>Welcome back.</h2>
-      <p class="entry-intro">Sign in to continue to the appointment prototype.</p>
+      <p class="entry-intro">Sign in with your demo account. You will be taken to the dashboard for your role.</p>
       <form class="form-stack" id="login-form">
         <label for="email">Email address</label>
         <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
         <label for="password">Password</label>
         <div class="password-field">
-          <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
           <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password" aria-pressed="false">Show</button>
         </div>
-        <button class="button button-dark form-submit" type="submit">Continue to appointments <span aria-hidden="true">&#8594;</span></button>
+        <button class="button button-dark form-submit" type="submit">Sign in <span aria-hidden="true">&#8594;</span></button>
         <p class="form-status" id="login-status" role="status" aria-live="polite"></p>
       </form>
-      <p class="demo-note form-note">Demo mode: use a made-up email and password. Nothing is sent to a server or saved.</p>
+      <p class="demo-note form-note">Demo mode: sign in with one of the demo accounts listed in the project README. Nothing is sent to a server.</p>
       <a class="back-link" href="index.html">&#8592; Back to home</a>
     </section>
   </main>

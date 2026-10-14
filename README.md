@@ -1,38 +1,44 @@
 # Global Hospitals Public Prototype
 
-This is a static, browser-only patient appointment prototype. It does not connect to the PHP/MySQL system or store real account or health information. Use made-up demo credentials only.
+A static, browser-only, role-based prototype of the Global Hospitals Hospital Management System. It does not connect to the PHP/MySQL system and contains no real accounts or health information.
 
 ## Live demo
 
 https://makki-q.github.io/hospital-ssd/
 
-GitHub Pages publishes this site from the `main` branch at the repository root. The first deployment may take a few minutes; check the Actions tab for `pages build and deployment`.
+GitHub Pages publishes this site from the `main` branch at the repository root.
 
-## Interactions
+## Demo accounts (fictional)
 
-- Demo patient sign-in and sign-out
-- Password show/hide
-- Department-based doctor filtering and fee display
-- Future-date validation and session-only appointment requests
+| Role    | Name             | Email                      | Password     | Opens              |
+|---------|------------------|----------------------------|--------------|--------------------|
+| Patient | Ali Raza         | `ali.raza@patient.demo`    | `Patient@123`| `appointments.html`|
+| Doctor  | Dr. Leena Joseph | `leena.joseph@doctor.demo` | `Doctor@123` | `doctor.html`      |
 
-## Safety
+The JavaScript stores only salted SHA-256 hashes of these passwords, not the passwords themselves.
 
-This repository should contain only the static prototype files. Do not upload the parent PHP project, SQL dump, database credentials, real patient records, or real login details.# Global Hospitals Public Prototype
+## What each role can do
 
-This folder is a static, browser-only version of the patient prototype for free hosting on GitHub Pages. It is intentionally separate from the PHP/MySQL project. It contains no database export, patient records, backend code, or real authentication.
+- **Patient:** book an appointment, view own appointments, cancel own appointment, view own prescriptions, view own details (full contact number).
+- **Doctor:** view assigned appointments, search a patient by contact number, write a prescription (doctor only), cancel an assigned appointment. Patient contact numbers are masked.
+
+Opening the other role's page shows **Access Denied**. Calling `GlobalHospitalsDemo.writePrescription('A-1001', 'x', 'y')` from the browser console as a patient is also refused.
+
+## Pages
+
+- `index.html`: home
+- `login.html`: sign-in for both roles
+- `appointments.html`: patient dashboard
+- `doctor.html`: doctor dashboard
+- `prototype.js`: demo users, login, role checks, dashboards, logout
+- `styles.css`: styles
 
 ## Local test
 
-Open `index.html` in a browser, or visit `http://localhost/Hospital-Management-System-master/public-prototype/` while XAMPP is running.
+Open `index.html` directly in a browser (no internet or server needed), or serve the folder from XAMPP/localhost. Sign-in uses the browser's Web Crypto API, which works on `https://`, `localhost`, and local files.
 
-Use a made-up email and a password of at least six characters on the demo login page. The appointment request is stored only in the current browser tab and disappears when that tab is closed. Do not enter real credentials or health information.
+Demo records are kept in `sessionStorage`. They survive log out / log in within the same tab, so a booking made by the patient appears on the doctor's dashboard, and they disappear when the tab is closed. Sessions expire after 15 minutes of inactivity.
 
-## Publish free with GitHub Pages
+## Safety
 
-1. Sign in to GitHub and create a new **public** repository named `global-hospitals-prototype`.
-2. Upload only the files inside this `public-prototype` folder: `index.html`, `login.html`, `appointments.html`, `styles.css`, `prototype.js`, and `hospital.jpg`. Do not upload the parent Hospital Management System folder or its PHP files, SQL dump, or database credentials.
-3. Commit the files to the repository's `main` branch at the repository root.
-4. Open the repository's **Settings**, then **Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
-5. Wait for the Pages deployment to finish. The public address will be `https://YOUR-GITHUB-USERNAME.github.io/global-hospitals-prototype/`.
-6. Open the public address in a private/incognito window and test Home, Patient login, password visibility, appointment specialty/doctor/fee selection, date validation, booking confirmation, and sign-out.
-7. Put the resulting public address in `ACTIVITY-1-REPORT.md` in the original project. Keep the report's demo-only/security notes; this static site does not connect to the PHP/MySQL system.
+These checks run in the browser and can be bypassed by anyone who edits the JavaScript. They demonstrate the design; real enforcement belongs on the PHP server. This repository should contain only the static prototype files. Do not upload the parent PHP project, SQL dump, database credentials, real patient records, or real login details.

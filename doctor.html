@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>Doctor dashboard | Global Hospitals</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="doctor">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Global Hospitals home">
+      <span class="brand-mark" aria-hidden="true">GH</span>
+      <span class="brand-name">Global Hospitals<small>Doctor workspace</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="doctor.html" aria-current="page">Doctor dashboard</a>
+      <button class="nav-logout" id="logout-button" type="button">Log out</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-main" id="protected-content" hidden>
+    <section class="dashboard-heading">
+      <div><p class="eyebrow eyebrow-dark">Doctor area</p><h1>Welcome, <span id="welcome-name"></span></h1><p>Review your patients' appointments, find a patient, and write prescriptions.</p></div>
+      <span class="demo-pill">Doctor</span>
+    </section>
+
+    <nav class="quick-actions" aria-label="Doctor functions">
+      <a href="#assigned-title">Assigned appointments</a>
+      <a href="#search-title">Search patient</a>
+      <a href="#prescribe">Write prescription</a>
+    </nav>
+    <p class="security-alert" id="security-alert" role="alert" hidden></p>
+
+    <div class="dashboard-grid">
+      <section class="booking-section" aria-labelledby="assigned-title">
+        <div class="subheading"><p class="eyebrow eyebrow-dark">Your schedule</p><h2 id="assigned-title">Assigned appointments</h2></div>
+        <ul class="appointment-list" id="assigned-list" aria-live="polite"></ul>
+        <p class="empty-state" id="assigned-empty">No appointments are booked with you.</p>
+        <p class="mask-note">Patient contact numbers are masked. Only the patient sees the full number.</p>
+      </section>
+
+      <div class="history-section">
+        <section aria-labelledby="search-title">
+          <div class="subheading"><p class="eyebrow eyebrow-dark">Find a patient</p><h2 id="search-title">Search by contact number</h2></div>
+          <form id="search-form" class="form-stack">
+            <label for="search-phone">Patient contact number</label>
+            <input id="search-phone" name="search-phone" type="tel" inputmode="tel" placeholder="0321 7654321" required>
+            <button class="button button-dark form-submit" type="submit">Search patient</button>
+          </form>
+          <div class="search-result" id="search-result" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="prescribe-section" id="prescribe" aria-labelledby="prescribe-title">
+          <div class="subheading"><p class="eyebrow eyebrow-dark">Doctors only</p><h2 id="prescribe-title">Write a prescription</h2></div>
+          <form id="prescription-form" class="form-stack">
+            <label for="prescription-appointment">Appointment</label>
+            <select id="prescription-appointment" name="appointment" required></select>
+            <label for="medicine">Medicine and dose</label>
+            <input id="medicine" name="medicine" type="text" maxlength="80" placeholder="Amoxicillin 250 mg" required>
+            <label for="instructions">Instructions</label>
+            <textarea id="instructions" name="instructions" rows="3" maxlength="240" placeholder="One capsule three times daily for 5 days." required></textarea>
+            <button class="button button-dark form-submit" type="submit">Save prescription <span aria-hidden="true">&#8594;</span></button>
+            <p class="form-status" id="prescription-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+    </div>
+    <p class="dashboard-disclaimer">Demo data stays in this browser tab only. This prototype is not connected to the hospital database.</p>
+  </main>
+
+  <main class="dashboard-main access-denied" id="access-denied" hidden>
+    <p class="eyebrow eyebrow-dark">Error 403</p>
+    <h1>Access Denied</h1>
+    <p id="access-denied-message">You do not have permission to open this page.</p>
+    <a class="button button-dark" id="access-denied-link" href="login.html">Go to my dashboard <span aria-hidden="true">&#8594;</span></a>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html">Global Hospitals</a>
+    <p>Patient appointment prototype</p>
+    <p class="demo-note">Demonstration only. Do not enter real health information.</p>
+  </footer>
+  <script src="prototype.js"></script>
+</body>
+</html>

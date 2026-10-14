@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f7f2">
-  <title>Appointments | Global Hospitals</title>
+  <title>Patient dashboard | Global Hospitals</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="appointments">
@@ -16,20 +16,28 @@
     <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
-      <a href="appointments.html" aria-current="page">Appointments</a>
-      <button class="nav-logout" id="logout-button" type="button">Sign out</button>
+      <a href="appointments.html" aria-current="page">Patient dashboard</a>
+      <button class="nav-logout" id="logout-button" type="button">Log out</button>
     </nav>
   </header>
 
-  <main class="dashboard-main">
+  <main class="dashboard-main" id="protected-content" hidden>
     <section class="dashboard-heading">
-      <div><p class="eyebrow eyebrow-dark">Patient area</p><h1>Your appointments</h1><p>Choose a department and a time that works for you.</p></div>
-      <span class="demo-pill">Prototype</span>
+      <div><p class="eyebrow eyebrow-dark">Patient area</p><h1>Welcome, <span id="welcome-name"></span></h1><p>Request, review and cancel your appointments, and read your prescriptions.</p></div>
+      <span class="demo-pill">Patient</span>
     </section>
+
+    <nav class="quick-actions" aria-label="Patient functions">
+      <a href="#booking-title">Book appointment</a>
+      <a href="#history-title">My appointments</a>
+      <a href="#prescriptions-title">My prescriptions</a>
+      <a href="#details-title">My details</a>
+    </nav>
+    <p class="security-alert" id="security-alert" role="alert" hidden></p>
 
     <div class="dashboard-grid">
       <section class="booking-section" aria-labelledby="booking-title">
-        <div class="subheading"><p class="eyebrow eyebrow-dark">New request</p><h2 id="booking-title">Request an appointment</h2></div>
+        <div class="subheading"><p class="eyebrow eyebrow-dark">New request</p><h2 id="booking-title">Book an appointment</h2></div>
         <form id="appointment-form" class="form-stack">
           <label for="specialty">Department</label>
           <select id="specialty" name="specialty" required>
@@ -54,12 +62,37 @@
       </section>
 
       <section class="history-section" aria-labelledby="history-title">
-        <div class="subheading"><p class="eyebrow eyebrow-dark">Your visit list</p><h2 id="history-title">Appointment requests</h2></div>
+        <div class="subheading"><p class="eyebrow eyebrow-dark">Your visit list</p><h2 id="history-title">My appointments</h2></div>
         <ul class="appointment-list" id="appointment-list" aria-live="polite"></ul>
         <p class="empty-state" id="empty-state">No requests yet. Your appointments will appear here.</p>
       </section>
     </div>
+
+    <div class="dashboard-grid dashboard-grid-secondary">
+      <section class="booking-section" aria-labelledby="prescriptions-title">
+        <div class="subheading"><p class="eyebrow eyebrow-dark">From your doctors</p><h2 id="prescriptions-title">My prescriptions</h2></div>
+        <ul class="appointment-list" id="prescription-list"></ul>
+        <p class="empty-state" id="prescription-empty">No prescriptions yet.</p>
+      </section>
+
+      <section class="history-section" aria-labelledby="details-title">
+        <div class="subheading"><p class="eyebrow eyebrow-dark">Private</p><h2 id="details-title">My details</h2></div>
+        <dl class="detail-list">
+          <div><dt>Patient ID</dt><dd id="profile-id"></dd></div>
+          <div><dt>Name</dt><dd id="profile-name"></dd></div>
+          <div><dt>Contact number</dt><dd id="profile-phone"></dd></div>
+        </dl>
+        <p class="mask-note">Only you see your full contact number. Doctors see the last four digits.</p>
+      </section>
+    </div>
     <p class="dashboard-disclaimer">Demo data stays in this browser tab only. This prototype is not connected to the hospital database.</p>
+  </main>
+
+  <main class="dashboard-main access-denied" id="access-denied" hidden>
+    <p class="eyebrow eyebrow-dark">Error 403</p>
+    <h1>Access Denied</h1>
+    <p id="access-denied-message">You do not have permission to open this page.</p>
+    <a class="button button-dark" id="access-denied-link" href="login.html">Go to my dashboard <span aria-hidden="true">&#8594;</span></a>
   </main>
 
   <footer class="site-footer">
