@@ -1,0 +1,5 @@
+node_modules/
+backend/data/.jwt-secret
+backend/data/*.db-wal
+backend/data/*.db-shm
+backend/uploads/

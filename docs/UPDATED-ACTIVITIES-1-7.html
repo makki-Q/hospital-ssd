@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Updated Development Activities 1-7 - Global Hospitals</title>
+<link rel="stylesheet" href="report.css">
+<style>
+table { font-size: 13px; }
+td { overflow-wrap: anywhere; }
+.yes { text-align: center; color: #0b6b3a; font-weight: 700; }
+.no { text-align: center; color: #9aa9a5; }
+.own { text-align: center; color: #8a5a00; font-weight: 700; }
+h2 { break-before: page; }
+h2.first { break-before: auto; }
+figure img { max-height: 520px; object-fit: contain; object-position: left top; }
+svg text { font-family: "Segoe UI", Arial, sans-serif; }
+</style>
+</head>
+<body><div class="page">
+
+<h1>Updated Development Activities 1&ndash;7</h1>
+<p class="meta"><strong>Group:</strong> M. Makki (22F-3631), Ali Anjum (22F-3734) &nbsp;&middot;&nbsp;
+<strong>Project:</strong> Global Hospitals &ndash; Hospital Management System &nbsp;&middot;&nbsp;
+<strong>State described:</strong> final submitted version (after Final Activity 8)</p>
+
+<p>Part C of the final activity asks for every earlier activity in its updated form, matching the final project. Each section below restates what the activity asked for and describes how it is met by the final code. The original reports are kept unchanged in <code>docs/</code> for reference; where the final version differs, the &ldquo;What changed&rdquo; note says so.</p>
+
+<table>
+<tr><th>Final sheet numbering</th><th>Our original report</th><th>Section</th></tr>
+<tr><td>Activity 1 &ndash; Frontend prototype and page navigation</td><td><code>ACTIVITY1-3631.docx</code></td><td>1</td></tr>
+<tr><td>Activity 2 &ndash; Role-based interfaces and functionalities</td><td><code>docs/ACTIVITY-2-REPORT.md</code></td><td>2</td></tr>
+<tr><td>Activity 3 &ndash; Individually developed modules and integration</td><td><code>docs/ACTIVITY-3-REPORT.pdf</code></td><td>3</td></tr>
+<tr><td>Activity 4 &ndash; Dependency matrix, dependency graph, failure analysis</td><td><code>docs/ACTIVITY-4-REPORT.pdf</code></td><td>4</td></tr>
+<tr><td>Activity 5 &ndash; WSES assessment dashboard</td><td>&ndash;</td><td>Not issued to our class, so there is no submission for it.</td></tr>
+<tr><td>Activity 6 &ndash; Secure coding implementation and testing</td><td><code>docs/ACTIVITY-5-REPORT.pdf</code> (titled &ldquo;Activity 5&rdquo; when issued)</td><td>6</td></tr>
+<tr><td>Activity 7 &ndash; Backend, database, authentication, JWT, authorization</td><td><code>docs/SSD_Activity_6_Report.pdf</code> (titled &ldquo;Activity 6&rdquo; when issued)</td><td>7</td></tr>
+</table>
+
+<!-- ============================================================ 1 -->
+<h2>1. Frontend prototype and page navigation</h2>
+<p>The front end is plain HTML, CSS and JavaScript in <code>frontend/</code>, served by the Express backend at <code>http://127.0.0.1:3000</code>. It has seven pages:</p>
+<table>
+<tr><th>Page</th><th>Who</th><th>Purpose</th></tr>
+<tr><td><code>index.html</code></td><td>Everyone</td><td>Home page: introduction, patient services, links to sign in and to create an account.</td></tr>
+<tr><td><code>login.html</code></td><td>Everyone</td><td>Sign in (email and password, show/hide password). Sends the user to the dashboard for their role.</td></tr>
+<tr><td><code>signup.html</code></td><td>Everyone</td><td>Patient self-registration with live password-strength feedback (added in the final activity).</td></tr>
+<tr><td><code>appointments.html</code></td><td>Patient</td><td>Patient dashboard: book, reschedule and cancel appointments; prescriptions; own details; change password.</td></tr>
+<tr><td><code>doctor.html</code></td><td>Doctor</td><td>Doctor dashboard: assigned appointments, search by phone, write prescription, cancel; change password.</td></tr>
+<tr><td><code>register.html</code></td><td>Doctor</td><td>Register a patient with an optional supporting document.</td></tr>
+<tr><td><code>records.html</code></td><td>Doctor</td><td>Search, view, edit and delete patient records; download documents.</td></tr>
+</table>
+
+<h3>Page navigation</h3>
+<svg class="graph" viewBox="0 0 800 300" role="img" aria-label="Page navigation diagram">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f7168"/></marker></defs>
+  <g fill="#eef4f1" stroke="#0f7168" stroke-width="1.5">
+    <rect x="20" y="125" width="120" height="44" rx="6"/><rect x="200" y="60" width="120" height="44" rx="6"/><rect x="200" y="190" width="120" height="44" rx="6"/>
+    <rect x="410" y="30" width="150" height="44" rx="6"/><rect x="410" y="150" width="150" height="44" rx="6"/>
+    <rect x="630" y="110" width="150" height="40" rx="6"/><rect x="630" y="190" width="150" height="40" rx="6"/>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#18302e">
+    <text x="80" y="152">index.html</text><text x="260" y="87">login.html</text><text x="260" y="217">signup.html</text>
+    <text x="485" y="50">appointments.html</text><text x="485" y="66" font-size="11" fill="#5f716e">patient</text>
+    <text x="485" y="170">doctor.html</text><text x="485" y="186" font-size="11" fill="#5f716e">doctor</text>
+    <text x="705" y="135">register.html</text><text x="705" y="215">records.html</text>
+  </g>
+  <g stroke="#0f7168" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M140,140 L198,90"/><path d="M140,155 L198,205"/><path d="M260,188 L260,106"/>
+    <path d="M320,75 L408,55"/><path d="M320,90 L408,165"/><path d="M320,205 L408,65"/>
+    <path d="M560,165 L628,135"/><path d="M560,180 L628,205"/><path d="M705,150 L705,188"/>
+  </g>
+  <g font-size="11" fill="#5f716e">
+    <text x="322" y="44">role = patient</text><text x="285" y="140">role = doctor</text><text x="300" y="250">new patient is signed in</text>
+    <text x="20" y="270">Every protected page: no valid token &#8594; login.html; wrong role &#8594; Access Denied with a link to the user&#8217;s own dashboard; Log out &#8594; login.html.</text>
+  </g>
+</svg>
+
+<h3>JavaScript interactions</h3>
+<ul>
+<li>Mobile menu toggle; password show/hide; live password-strength meter (instructor&rsquo;s unchanged <code>password_strength_helper.js</code>).</li>
+<li>Department filters the doctor list and fills the fee (both loaded from the API); date picker limited to today to 180 days ahead.</li>
+<li>Inline forms for reschedule (patient) and edit record (doctor); field-level validation messages from the browser and from the server.</li>
+<li>Records search with debounce, department filter, expandable details, document download.</li>
+</ul>
+<div class="shots">
+<figure><img src="a8/n01-home.png" alt="Home page"><figcaption>Home page with Sign in and Create account.</figcaption></figure>
+<figure><img src="a8/n03-signup.png" alt="Sign-up page"><figcaption>New sign-up page.</figcaption></figure>
+</div>
+<p class="note"><b>What changed since the original Activity 1:</b> Activity 1 described the open-source PHP application and a static copy on GitHub Pages. The final project is our own Node.js application; the GitHub Pages copy is an early browser-only prototype and does not reflect the final version, which needs the backend. Pages added later: <code>doctor.html</code> (Activity 2), <code>register.html</code> and <code>records.html</code> (Activity 3), <code>signup.html</code> (final activity).</p>
+
+<!-- ============================================================ 2 -->
+<h2>2. Role-based interfaces and functionalities</h2>
+<table>
+<tr><th>Role</th><th>Functions in the final version</th></tr>
+<tr><td>Visitor (not signed in)</td><td>View the home page; sign in; create a patient account.</td></tr>
+<tr><td>Patient</td><td>1. Book an appointment (department, doctor, date, time; fee shown) &middot; 2. View own appointments &middot; 3. Reschedule own upcoming appointment &middot; 4. Cancel own upcoming appointment &middot; 5. View own prescriptions &middot; 6. View own details (full phone number) &middot; 7. Change password</td></tr>
+<tr><td>Doctor</td><td>1. View assigned appointments (masked phone numbers) &middot; 2. Search a patient by contact number &middot; 3. Write a prescription for an assigned appointment &middot; 4. Cancel an assigned appointment &middot; 5. Register a patient and upload a document &middot; 6. Search, view and edit patient records &middot; 7. Delete a record they registered (no history) &middot; 8. Download documents &middot; 9. Change password</td></tr>
+</table>
+
+<h3>Permission matrix (enforced by the server)</h3>
+<p>Since Activity 7 the browser checks are only for convenience; every rule below is enforced by the backend (<code>authenticate</code> + <code>requireRole</code> + ownership checks). &ldquo;Own&rdquo; means the server also checks the record belongs to the user.</p>
+<table>
+<tr><th>Function / endpoint</th><th>Visitor</th><th>Patient</th><th>Doctor</th></tr>
+<tr><td>Sign in, create account (<code>/api/auth/login</code>, <code>/register</code>)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+<tr><td>Book appointment (<code>POST /api/appointments</code>)</td><td class="no">401</td><td class="yes">Yes</td><td class="no">403</td></tr>
+<tr><td>List appointments (<code>GET /api/appointments</code>)</td><td class="no">401</td><td class="own">Own</td><td class="own">Assigned</td></tr>
+<tr><td>Reschedule (<code>PATCH /:id/reschedule</code>)</td><td class="no">401</td><td class="own">Own, upcoming</td><td class="no">403</td></tr>
+<tr><td>Cancel (<code>PATCH /:id/cancel</code>)</td><td class="no">401</td><td class="own">Own, upcoming</td><td class="own">Assigned</td></tr>
+<tr><td>Write prescription (<code>POST /:id/prescription</code>)</td><td class="no">401</td><td class="no">403</td><td class="own">Assigned</td></tr>
+<tr><td>Search patient by phone (<code>GET /api/appointments/search</code>)</td><td class="no">401</td><td class="no">403</td><td class="own">Own patients</td></tr>
+<tr><td>Register / list / view / edit patients (<code>/api/patients</code>)</td><td class="no">401</td><td class="no">403</td><td class="yes">Yes</td></tr>
+<tr><td>Delete patient (<code>DELETE /api/patients/:id</code>)</td><td class="no">401</td><td class="no">403</td><td class="own">Registered by them, no history</td></tr>
+<tr><td>Upload / download document</td><td class="no">401</td><td class="no">403</td><td class="yes">Yes</td></tr>
+<tr><td>Change password, log out</td><td class="no">401</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+</table>
+<div class="shots">
+<figure><img src="a8/n04-patient-dashboard.png" alt="Patient dashboard"><figcaption>Patient dashboard.</figcaption></figure>
+<figure><img src="a8/n05-doctor-dashboard.png" alt="Doctor dashboard"><figcaption>Doctor dashboard (phone numbers masked).</figcaption></figure>
+</div>
+<p class="note"><b>What changed since the original Activity 2:</b> the permission table moved from <code>prototype.js</code> (browser) to the server; the demo users moved from JavaScript arrays to the database with bcrypt hashes; reschedule, sign-up, edit, delete and document functions were added. A wrong-role page still shows &ldquo;Access Denied&rdquo; (Final report, Figure B9).</p>
+
+<!-- ============================================================ 3 -->
+<h2>3. Individually developed modules and their integration</h2>
+<table>
+<tr><th></th><th>Module 1 &ndash; Patient Registration and Patient Records</th><th>Module 2 &ndash; Appointments and Prescriptions</th></tr>
+<tr><td>Member</td><td>M. Makki (22F-3631)</td><td>Ali Anjum (22F-3734)</td></tr>
+<tr><td>Front end</td><td><code>signup.html</code>, <code>register.html</code>, <code>records.html</code>, <code>modules.js</code></td><td><code>appointments.html</code>, <code>doctor.html</code>, <code>prototype.js</code> (dashboards)</td></tr>
+<tr><td>Backend</td><td><code>routes/patients.js</code>, <code>POST /api/auth/register</code></td><td><code>routes/appointments.js</code></td></tr>
+<tr><td>Tables</td><td><code>patients</code> (+ <code>users</code> for sign-up)</td><td><code>appointments</code>, <code>prescriptions</code>, <code>doctors</code></td></tr>
+<tr><td>Features</td><td>Self sign-up; staff registration with duplicate check and reference number (PT-xxxx); search by name or reference; department filter; details; edit; restricted delete; document upload/download.</td><td>Booking with fee from the database; slot and double-booking checks; reschedule; cancel; doctor list of assigned appointments; phone search; prescriptions shown to the patient.</td></tr>
+<tr><td>History</td><td>Activity 3: registration page (browser only). Activity 7: stored in the database via the API, records page joined this module. Final: sign-up, edit, delete, upload.</td><td>Activity 2: dashboards (browser only). Activity 7: stored in the database via the API. Final: reschedule and server-side booking rules.</td></tr>
+</table>
+<h3>Integration points</h3>
+<ul>
+<li><b>Patient record &rarr; appointments.</b> An appointment references <code>patients.id</code>. A patient who signs up (Module 1) gets a linked record, so they can book at once (Module 2).</li>
+<li><b>Appointments &rarr; records.</b> The records list shows how many appointments a patient has; records with appointments cannot be deleted (medical history).</li>
+<li><b>Shared services.</b> Both modules use the same login, JWT middleware, role checks, validation helpers (<code>validate.js</code>), database connection and front-end API client (<code>api.js</code>).</li>
+<li>End-to-end check: sign up &rarr; book &rarr; reschedule &rarr; doctor prescribes &rarr; patient reads it (Final report, Figures A2&ndash;A13).</li>
+</ul>
+<figure><img src="a8/n06-records.png" alt="Patient records page"><figcaption>Module 1 records page in the final version.</figcaption></figure>
+<p class="note"><b>What changed since the original Activity 3:</b> in Activity 3, Member 2&rsquo;s module was &ldquo;Patient Records&rdquo;. From Activity 7 onward the split is Module 1 = Registration + Records (M. Makki) and Module 2 = Appointments + Prescriptions (Ali Anjum), which is the split used in the final activity.</p>
+
+<!-- ============================================================ 4 -->
+<h2>4. Dependency matrix, dependency graph and failure analysis</h2>
+<p>Updated for the final architecture. In Activity 4 the project ran only in the browser, and everything depended on <code>sessionStorage</code>. It now has a backend, so the components are different.</p>
+
+<h3>Part 1 &ndash; Components</h3>
+<table>
+<tr><th>Symbol</th><th>Component</th><th>Main responsibility</th></tr>
+<tr><td>C1</td><td>Public pages: home, login, sign-up</td><td>Entry points; collect credentials or sign-up details and store the returned token.</td></tr>
+<tr><td>C2</td><td>Front-end API client and session guard (<code>api.js</code>, guard in <code>prototype.js</code>, <code>security.js</code>)</td><td>Sends every request with the JWT, turns errors into messages, sends users without a valid session to login, shows Access Denied for the wrong role.</td></tr>
+<tr><td>C3</td><td>Patient dashboard UI (<code>appointments.html</code>)</td><td>Booking, reschedule, cancel, prescriptions, own details, password change.</td></tr>
+<tr><td>C4</td><td>Doctor workspace UI (<code>doctor.html</code>, <code>register.html</code>, <code>records.html</code>)</td><td>Assigned appointments, prescriptions, phone search, patient registration and records.</td></tr>
+<tr><td>C5</td><td>Authentication service (<code>routes/auth.js</code>, JWT middleware, rate limiter)</td><td>Login, sign-up, token checks, role lookup, logout and password change.</td></tr>
+<tr><td>C6</td><td>Patient API &ndash; Module 1 (<code>routes/patients.js</code>)</td><td>Patient records CRUD and documents.</td></tr>
+<tr><td>C7</td><td>Appointments API &ndash; Module 2 (<code>routes/appointments.js</code>, <code>/api/doctors</code>)</td><td>Doctors list, bookings, reschedule, cancel, prescriptions, phone search.</td></tr>
+<tr><td>C8</td><td>SQLite database (<code>data/hospital.db</code>)</td><td>Users, doctors, patients, appointments, prescriptions.</td></tr>
+<tr><td>C9</td><td>Document store (<code>backend/uploads/</code>)</td><td>Uploaded files, outside the web root.</td></tr>
+</table>
+
+<h3>Part 2 &ndash; Direct dependencies</h3>
+<table>
+<tr><th>Component</th><th>Depends on</th><th>Reason</th></tr>
+<tr><td>C1 Public pages</td><td>C2, C5</td><td>Uses the API client to send login/sign-up and keep the token; C5 checks the credentials and issues the JWT.</td></tr>
+<tr><td>C2 API client and guard</td><td>C5</td><td>The guard calls <code>/api/auth/me</code> to confirm the token and the role before a protected page is shown.</td></tr>
+<tr><td>C3 Patient dashboard</td><td>C2, C5, C7</td><td>Opens only through the guard; password change uses C5; all appointment data comes from C7.</td></tr>
+<tr><td>C4 Doctor workspace</td><td>C2, C5, C6, C7</td><td>Guard; password change; records and registration use C6; appointments and prescriptions use C7.</td></tr>
+<tr><td>C5 Authentication</td><td>C8</td><td>Reads users and token versions; writes new users and password hashes.</td></tr>
+<tr><td>C6 Patient API</td><td>C5, C8, C9</td><td>Every request passes the JWT middleware and role check; records live in C8; files in C9.</td></tr>
+<tr><td>C7 Appointments API</td><td>C5, C8</td><td>JWT middleware and role checks; appointments, doctors and prescriptions live in C8.</td></tr>
+<tr><td>C8 Database</td><td>None</td><td>Embedded SQLite file.</td></tr>
+<tr><td>C9 Document store</td><td>None</td><td>Folder on the server&rsquo;s disk.</td></tr>
+</table>
+<p>C6 and C7 do not call each other. They share data only through C8 (an appointment references a patient record). C3 and C4 share appointments and prescriptions only through C7.</p>
+
+<h3>Part 3 &ndash; Dependency matrix</h3>
+<p>Rows depend on columns; 1 = direct dependency.</p>
+<table class="matrix">
+<tr><th>Row / Column</th><th>C1</th><th>C2</th><th>C3</th><th>C4</th><th>C5</th><th>C6</th><th>C7</th><th>C8</th><th>C9</th></tr>
+<tr><th>C1 Public pages</th><td class="diag">0</td><td class="one">1</td><td>0</td><td>0</td><td class="one">1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>C2 API client/guard</th><td>0</td><td class="diag">0</td><td>0</td><td>0</td><td class="one">1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>C3 Patient UI</th><td>0</td><td class="one">1</td><td class="diag">0</td><td>0</td><td class="one">1</td><td>0</td><td class="one">1</td><td>0</td><td>0</td></tr>
+<tr><th>C4 Doctor UI</th><td>0</td><td class="one">1</td><td>0</td><td class="diag">0</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td>0</td><td>0</td></tr>
+<tr><th>C5 Auth</th><td>0</td><td>0</td><td>0</td><td>0</td><td class="diag">0</td><td>0</td><td>0</td><td class="one">1</td><td>0</td></tr>
+<tr><th>C6 Patient API</th><td>0</td><td>0</td><td>0</td><td>0</td><td class="one">1</td><td class="diag">0</td><td>0</td><td class="one">1</td><td class="one">1</td></tr>
+<tr><th>C7 Appointments API</th><td>0</td><td>0</td><td>0</td><td>0</td><td class="one">1</td><td>0</td><td class="diag">0</td><td class="one">1</td><td>0</td></tr>
+<tr><th>C8 Database</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="diag">0</td><td>0</td></tr>
+<tr><th>C9 Document store</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="diag">0</td></tr>
+<tr><th>Column total</th><td>0</td><td>3</td><td>0</td><td>0</td><td>6</td><td>1</td><td>2</td><td>3</td><td>1</td></tr>
+</table>
+<p>9 components, 16 direct dependencies. Most depended-on directly: C5 Authentication (6), then C2 and C8 (3 each).</p>
+
+<h3>Dependency graph</h3>
+<svg class="graph" viewBox="0 0 820 340" role="img" aria-label="Dependency graph">
+  <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5f716e"/></marker></defs>
+  <g font-size="11" fill="#5f716e"><text x="740" y="38">Browser</text><text x="740" y="138">Front-end core</text><text x="740" y="230">Backend</text><text x="740" y="320">Storage</text></g>
+  <g stroke="#5f716e" stroke-width="1.3" fill="none" marker-end="url(#b)">
+    <path d="M150,50 L343,120"/><path d="M110,50 L353,208"/>
+    <path d="M390,50 L390,118"/><path d="M450,42 C540,80 500,170 445,208"/><path d="M450,50 L620,208"/>
+    <path d="M605,50 L467,122"/><path d="M625,50 L458,208"/><path d="M600,38 C330,55 190,110 165,208"/><path d="M660,50 L652,208"/>
+    <path d="M400,152 L400,208"/>
+    <path d="M210,226 L338,226"/><path d="M590,226 L462,226"/>
+    <path d="M195,244 L345,300"/><path d="M150,244 L150,298"/><path d="M615,244 L457,300"/><path d="M400,244 L400,298"/>
+  </g>
+  <g stroke-width="1.5" stroke="#0f7168">
+    <rect x="60" y="20" width="130" height="30" rx="5" fill="#eef4f1"/>
+    <rect x="330" y="20" width="120" height="30" rx="5" fill="#eef4f1"/>
+    <rect x="600" y="20" width="120" height="30" rx="5" fill="#eef4f1"/>
+    <rect x="330" y="120" width="140" height="32" rx="5" fill="#eef4f1"/>
+    <rect x="90" y="210" width="120" height="34" rx="5" fill="#eef4f1"/>
+    <rect x="340" y="210" width="120" height="34" rx="5" fill="#d7ece6"/>
+    <rect x="590" y="210" width="130" height="34" rx="5" fill="#eef4f1"/>
+    <rect x="90" y="300" width="120" height="32" rx="5" fill="#eef4f1"/>
+    <rect x="340" y="300" width="120" height="32" rx="5" fill="#d7ece6"/>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#18302e">
+    <text x="125" y="40">C1 Public pages</text><text x="390" y="40">C3 Patient UI</text><text x="660" y="40">C4 Doctor UI</text>
+    <text x="400" y="141">C2 API client/guard</text>
+    <text x="150" y="232">C6 Patient API</text><text x="400" y="232">C5 Auth</text><text x="655" y="232">C7 Appts API</text>
+    <text x="150" y="321">C9 Documents</text><text x="400" y="321">C8 Database</text>
+  </g>
+</svg>
+<p class="footer" style="margin-top:0">Arrows point from a component to what it depends on. Shaded: the two most critical components.</p>
+
+<h3>Indirect dependencies and criticality ranking</h3>
+<table>
+<tr><th>Rank</th><th>Component</th><th>Direct dependents</th><th>Indirect dependents</th><th>Total affected if it fails</th></tr>
+<tr><td>1</td><td>C8 Database</td><td>C5, C6, C7</td><td>C1, C2, C3, C4 (through C5)</td><td>7</td></tr>
+<tr><td>2</td><td>C5 Authentication</td><td>C1, C2, C3, C4, C6, C7</td><td>&ndash;</td><td>6</td></tr>
+<tr><td>3</td><td>C2 API client and guard</td><td>C1, C3, C4</td><td>&ndash;</td><td>3</td></tr>
+<tr><td>4</td><td>C7 Appointments API</td><td>C3, C4</td><td>&ndash;</td><td>2</td></tr>
+<tr><td>4</td><td>C9 Document store</td><td>C6</td><td>C4 (through C6)</td><td>2</td></tr>
+<tr><td>6</td><td>C6 Patient API</td><td>C4</td><td>&ndash;</td><td>1</td></tr>
+</table>
+
+<h3>Part 4 &ndash; Failure scenarios</h3>
+<h4>Scenario 1 &ndash; C8 Database unavailable or damaged</h4>
+<p><b>Directly affected:</b> C5, C6, C7. <b>Indirectly affected:</b> C1&ndash;C4. Nobody can sign in, and no records or appointments can be read or saved. <b>Handling:</b> the error handler returns a generic 500 (&ldquo;Something went wrong&rdquo;) without SQL details and logs the cause on the server; pages show the message instead of breaking. Static pages still load. <b>Recovery:</b> <code>database/hospital-backup.sql</code> (<code>npm run backup</code>) and <code>npm run setup-db</code>; foreign keys and CHECK constraints stop half-valid data.</p>
+<h4>Scenario 2 &ndash; C5 Authentication fails</h4>
+<p>Examples: the JWT secret is lost or changed (all tokens become invalid), or the rate limiter blocks an address. <b>Directly affected:</b> C1, C2, C3, C4, C6, C7. Every protected request returns 401; <code>api.js</code> removes the token and sends the user to the login page. <b>Still working:</b> home page, and sign-in again once the cause is removed. The design fails closed: no request is allowed without a verified token.</p>
+<h4>Scenario 3 &ndash; C9 Document store fails</h4>
+<p>Examples: the uploads folder is missing, full or not writable, or a stored file was deleted. <b>Directly affected:</b> C6 upload and download only; <b>indirectly:</b> the document buttons in C4. Registration, records and all appointment functions keep working. The record is saved first, and the page says the document was not uploaded (the same message path as Final report Figure B3). A missing file gives 404 &ldquo;The stored document could not be found.&rdquo;</p>
+<h4>Scenario 4 &ndash; Backend process down (C5&ndash;C9 unreachable from C2)</h4>
+<p>The pages load only if served, and the API client shows &ldquo;Cannot reach the server. Check that the backend is running.&rdquo; Nothing sensitive is cached by the browser (API replies use <code>Cache-Control: no-store</code>), and the only stored item is the session token, which expires within 30 minutes.</p>
+<p class="note"><b>What changed since the original Activity 4:</b> browser session storage (old C7) was the single point of failure for everything. It is replaced by the database and the authentication service, which are now the most critical components. Two new components exist: the document store and the sign-up flow inside C1.</p>
+
+<!-- ============================================================ 6 -->
+<h2>6. Secure coding implementation, testing and security improvements</h2>
+<p>Originally submitted as &ldquo;Activity 5&rdquo; (browser only). Each control is listed with its final form: the browser check is kept for fast feedback, and the server repeats it so it cannot be bypassed.</p>
+<table>
+<tr><th>Control (original)</th><th>Final implementation</th><th>Evidence (Final report)</th></tr>
+<tr><td>Input validation in <code>security.js</code> (required, length, format, trimming)</td><td>Kept in the browser; the same rules plus type checks are enforced in <code>backend/src/validate.js</code> for every endpoint, including the new sign-up, edit and reschedule forms. Dates: real, not past, at most 180 days ahead.</td><td>INP-01&ndash;04, A1, A8</td></tr>
+<tr><td>XSS prevention: <code>textContent</code> rendering, CSP meta tag</td><td>Unchanged rendering rule (no <code>innerHTML</code> etc., checked automatically); CSP also sent by the server through helmet (<code>script-src 'self'</code>, <code>frame-ancestors 'none'</code>).</td><td>INP-05, INP-10, B4</td></tr>
+<tr><td>File validation (extension, size, MIME) in the browser</td><td>Browser screening kept; files are now really uploaded and checked again on the server: type, extension and file signature must agree, 2 MB limit, random stored names outside the web root, attachment-only downloads for doctors.</td><td>INP-07, INP-08, B1&ndash;B3</td></tr>
+<tr><td>Sensitive data in storage: logout cleared all demo data</td><td>No records are stored in the browser; only the session JWT (no secrets in its payload). Logout clears it and revokes it on the server.</td><td>INP-09, B6, B7</td></tr>
+<tr><td>Password strength feedback</td><td>Same helper on change-password and the new sign-up page; the server also rejects weak passwords and passwords over 72 bytes.</td><td>AUTH-09, A1</td></tr>
+<tr><td>Idle session timeout (browser)</td><td>JWT expires after 30 minutes; the page checks every 30 seconds and returns to login.</td><td>AUTH-02</td></tr>
+<tr><td>&ndash; (new in the final activity)</td><td>Rate limits against brute force, password spraying, stolen-token password guessing and sign-up flooding; server-side business rules (no past cancellations, no double-booking).</td><td>AUTH-06&ndash;08, BL-01, BL-02</td></tr>
+</table>
+
+<!-- ============================================================ 7 -->
+<h2>7. Backend development, database integration, authentication, JWT, authorization</h2>
+<p>Originally submitted as &ldquo;Activity 6&rdquo;. Updated technical documentation for the final version.</p>
+<h3>Architecture</h3>
+<p>Browser pages &rarr; <code>api.js</code> (JSON over HTTP, <code>Authorization: Bearer</code>) &rarr; Express app (helmet headers and CSP, 10 KB JSON limit, <code>Cache-Control: no-store</code>) &rarr; <code>authenticate</code> (JWT) &rarr; <code>requireRole</code> &rarr; route (validation, ownership checks) &rarr; SQLite with bound parameters. A last-resort error handler returns generic messages only.</p>
+<h3>Database (<code>backend/database/schema.sql</code>)</h3>
+<table>
+<tr><th>Table</th><th>Key columns and rules</th></tr>
+<tr><td><code>users</code></td><td>email (unique, case-insensitive), <code>password_hash</code> (bcrypt), role (patient/doctor), <code>token_version</code> (token revocation)</td></tr>
+<tr><td><code>doctors</code></td><td>user_id, specialty, fee &gt; 0</td></tr>
+<tr><td><code>patients</code></td><td>name 3&ndash;60, age 0&ndash;120, phone 11 digits, department, reason 5&ndash;120, optional user_id (portal account), registered_by; <b>new:</b> <code>document_file</code>, <code>document_type</code> (PDF/JPEG/PNG only), <code>document_size</code> (&le; 2 MB). Unique name + phone.</td></tr>
+<tr><td><code>appointments</code></td><td>patient, doctor, date, time, fee, status (Active/Completed/Cancelled&hellip;); one active appointment per doctor slot (partial unique index)</td></tr>
+<tr><td><code>prescriptions</code></td><td>one per appointment, medicine 3&ndash;80, instructions 10&ndash;240, written_by doctor</td></tr>
+</table>
+<p>Older databases are upgraded in place on start (<code>db.js</code> adds missing columns). Backup: <code>npm run backup</code> &rarr; <code>database/hospital-backup.sql</code>.</p>
+<h3>Authentication and JWT</h3>
+<ul>
+<li>Login verifies the bcrypt hash (cost 12; a dummy hash for unknown emails keeps the timing the same) and returns an HS256 JWT with <code>sub</code>, <code>role</code>, <code>tv</code>, valid 30 minutes. The secret comes from <code>JWT_SECRET</code> or a random file outside source control.</li>
+<li><code>authenticate</code> accepts only HS256 (blocks <code>alg: none</code>), rejects tampered, re-signed and expired tokens, and reads the user and role from the database. A token whose <code>tv</code> differs from the stored <code>token_version</code> is refused, so logout and password change revoke tokens at once.</li>
+<li>Rate limits: 5 failures per account and address, 20 per address, 5 wrong current passwords per user, 5 sign-ups per address per hour.</li>
+</ul>
+<h3>API endpoints</h3>
+<table>
+<tr><th>Endpoint</th><th>Access</th></tr>
+<tr><td>POST <code>/api/auth/login</code>, POST <code>/api/auth/register</code></td><td>public</td></tr>
+<tr><td>GET <code>/api/auth/me</code>, POST <code>/api/auth/logout</code>, POST <code>/api/auth/change-password</code>, GET <code>/api/doctors</code></td><td>signed in</td></tr>
+<tr><td>GET/POST <code>/api/patients</code>, GET/PUT <code>/api/patients/:id</code>, POST/GET <code>/api/patients/:id/document</code></td><td>doctor</td></tr>
+<tr><td>DELETE <code>/api/patients/:id</code></td><td>registering doctor, record without history</td></tr>
+<tr><td>GET <code>/api/appointments</code></td><td>patient (own) / doctor (assigned)</td></tr>
+<tr><td>POST <code>/api/appointments</code>, PATCH <code>/api/appointments/:id/reschedule</code></td><td>patient (own)</td></tr>
+<tr><td>PATCH <code>/api/appointments/:id/cancel</code></td><td>owning patient (upcoming) / assigned doctor</td></tr>
+<tr><td>POST <code>/api/appointments/:id/prescription</code>, GET <code>/api/appointments/search</code></td><td>doctor (assigned)</td></tr>
+</table>
+<h3>Testing</h3>
+<p><code>npm test</code>: 26 automated API tests (16 from Activity 7 + 10 for the final features and fixes). <code>npm run security-check</code>: 22 security test cases with expected and actual results. All pass (Final report, Figures C2 and C3).</p>
+<p class="note"><b>What changed since the original Activity 7 report:</b> new endpoints (register, PUT/DELETE patient, document upload/download, reschedule), new patient columns, extra rate limits, the 72-byte password rule, server-side booking rules, and <code>better-sqlite3</code> pinned to 12.11.1 so the project installs on Node 20&ndash;26 without build tools.</p>
+
+<p class="footer">Updated Development Activities 1&ndash;7 &middot; Global Hospitals &middot; M. Makki (22F-3631), Ali Anjum (22F-3734)</p>
+</div></body></html>

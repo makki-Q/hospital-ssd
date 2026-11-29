@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://global-hospitals-api.vercel.app; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>Create account | Global Hospitals</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="signup">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Global Hospitals home">
+      <span class="brand-mark" aria-hidden="true">GH</span>
+      <span class="brand-name">Global Hospitals<small>Patient care</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#care">Our care</a>
+      <a href="login.html">Sign in</a>
+      <a class="nav-action" href="signup.html" aria-current="page">Create account</a>
+    </nav>
+  </header>
+
+  <main class="entry-layout">
+    <section class="entry-image" aria-label="Patient care">
+      <img src="hospital.jpg" alt="Hospital corridor">
+      <div class="entry-image-copy"><p class="eyebrow">Global Hospitals</p><h1>New here?<br>Start in a minute.</h1></div>
+    </section>
+    <section class="entry-content">
+      <p class="eyebrow eyebrow-dark">Patient registration</p>
+      <h2>Create your account.</h2>
+      <p class="entry-intro">Register as a patient to book appointments and read your prescriptions. Doctor accounts are created by the hospital.</p>
+      <form class="form-stack" id="signup-form" novalidate>
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="60">
+        <div class="form-row">
+          <div><label for="age">Age</label><input id="age" name="age" type="text" inputmode="numeric" maxlength="3"></div>
+          <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="11" placeholder="03001234567"></div>
+        </div>
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" maxlength="64" aria-describedby="signup-strength">
+        <div class="strength" id="signup-meter" aria-hidden="true"><span></span></div>
+        <p class="strength-text" id="signup-strength" role="status" aria-live="polite"></p>
+        <label for="confirm">Confirm password</label>
+        <input id="confirm" name="confirm" type="password" autocomplete="new-password" maxlength="64">
+        <button class="button button-dark form-submit" type="submit">Create account <span aria-hidden="true">&#8594;</span></button>
+        <p class="form-status" id="signup-status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="demo-note form-note">Your password is sent over this connection to the hospital server and stored only as a bcrypt hash. Demonstration only: do not enter real health information.</p>
+      <a class="back-link" href="login.html">&#8592; Already registered? Sign in</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html">Global Hospitals</a>
+    <p>Patient appointment system</p>
+    <p class="demo-note">Demonstration only. Do not enter real health information.</p>
+  </footer>
+  <script src="password_strength_helper.js"></script>
+  <script src="security.js"></script>
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="prototype.js"></script>
+</body>
+</html>

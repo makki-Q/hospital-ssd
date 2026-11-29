@@ -1,0 +1,46 @@
+a01-signup-validation  Module 1 - Sign-up form: invalid phone, email, weak password and mismatched confirmation are rejected before anything is sent
+a02-signup-success  Module 1 - POST /api/auth/register -> 201. New patient account + linked record created; signed in on the patient dashboard (PT-1007)
+a03-double-booking-rejected  Module 2 - Booked Dr. Leena Joseph on 2026-12-02 10:00 AM (201). Booking Dr. Arun Rao for the SAME date and time -> 409 "You already have an appointment at that date and time."
+a04-reschedule-conflict  Module 2 - Reschedule to 2026-11-30 10:00 AM, a slot another patient already holds with Dr. Leena -> 409, nothing changed
+a05-reschedule-success  Module 2 - PATCH /api/appointments/:id/reschedule -> 200. Appointment moved to 2026-12-03 at 2:00 PM and the list reloaded from the database
+a06-register-with-document  Module 1 - Doctor registers a patient (POST /api/patients -> 201) and the PDF is uploaded (POST /api/patients/:id/document -> 201)
+b01-file-unsupported  Part B Task 2 - Selecting invoice.exe: rejected in the browser and removed from the input
+b02-file-too-large  Part B Task 2 - Selecting a 3 MB PDF: rejected (limit 2 MB). The server enforces the same limit (413).
+b03-server-rejects-disguised-exe  Part B Task 2 - A Windows program renamed scan.pdf passes the browser check, but the server reads its first bytes ("MZ"),
+a07-records-actions  Module 1 - Patient records from GET /api/patients: View details, Edit, Download document, and Delete (only on records this doctor
+a08-edit-validation  Module 1 - Edit form: age 200 and a 3-character reason are rejected; the record is not changed
+a09-record-updated  Module 1 - PUT /api/patients/:id -> 200. Age, department and reason updated in the database; phone left empty = unchanged
+a10-document-download  Module 1 - GET /api/patients/:id/document (doctor token) -> 200 attachment "ecg-report.pdf"; downloaded bytes identical to the upload: true
+a11-record-deleted  Module 1 - DELETE /api/patients/:id -> 200 ("Fake Scan" removed).
+b04-xss-rendered-as-text  Part B Task 2 - Reason "<img src=x onerror=alert(1)>" is shown as plain text (textContent); no image, no script. alert() calls observed: 0
+b05-sqli-search  Part B Task 2 - Search "' OR 1=1 --" is a bound parameter, so it matches no names: 0 of 9 records
+a12-prescription-saved  Module 2 - Doctor writes a prescription for Zara Ahmed (POST /api/appointments/:id/prescription -> 201); patient phone shown masked
+b06-browser-storage  Part B Task 2 - Browser storage: {"sessionStorage":["gh-session"],"localStorage":[],"audit":{"stores":{"sessionStorage":["gh-session"],"localStorage":[]},"suspicious":[],"jwtStored":["sessionStorage:gh-session"]}}
+b07-logout-token-revoked  Part B Task 1.5 - After Log out: sessionStorage keys []. Re-using the old token on GET /api/auth/me -> 401 {"error":"Invalid or expired token."}
+b08-unauthenticated-redirect  Part B Task 1.1 - Opened /records.html without signing in -> sent to /login.html. GET /api/patients without a token -> 401 {"error":"Authentication required. Send a valid token."}
+b09-patient-denied-doctor-page  Part B Task 1.3 - Patient opens the doctor-only Register page -> Access Denied. GET /api/patients with the patient token -> 403 {"error":"You do not have permission to perform this action."}
+b10-idor-other-records  Part B Task 1.4 - Ali changes the record id to someone else's appointment #1 / patient #5:
+b11-tampered-jwt  Part B Task 1.2 - Payload of the stored JWT edited to {"sub":1,"role":"doctor","tv":0,"iat":1795956222,"exp":1795958022} -> GET /api/patients 401 {"error":"Invalid or expired token."}
+a13-patient-sees-prescription  Module 1 + Module 2 integration - the self-registered patient sees the prescription written by Dr. Leena Joseph
+b12-login-rate-limited  Part B Task 1 - Five wrong passwords, then the CORRECT password -> 429 "Too many failed sign-in attempts" (brute-force guard)
+
+Console errors:
+http://127.0.0.1:3100/signup.html :: Failed to load resource: the server responded with a status of 404 (Not Found)
+http://127.0.0.1:3100/appointments.html#booking-title :: Failed to load resource: the server responded with a status of 409 (Conflict)
+http://127.0.0.1:3100/appointments.html#booking-title :: Failed to load resource: the server responded with a status of 409 (Conflict)
+http://127.0.0.1:3100/register.html :: Failed to load resource: the server responded with a status of 415 (Unsupported Media Type)
+http://127.0.0.1:3100/records.html :: Failed to load resource: the server responded with a status of 409 (Conflict)
+http://127.0.0.1:3100/login.html :: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+http://127.0.0.1:3100/login.html :: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+http://127.0.0.1:3100/register.html :: Failed to load resource: the server responded with a status of 403 (Forbidden)
+http://127.0.0.1:3100/appointments.html :: Failed to load resource: the server responded with a status of 403 (Forbidden)
+http://127.0.0.1:3100/appointments.html :: Failed to load resource: the server responded with a status of 403 (Forbidden)
+http://127.0.0.1:3100/appointments.html :: Failed to load resource: the server responded with a status of 403 (Forbidden)
+http://127.0.0.1:3100/appointments.html :: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+http://127.0.0.1:3100/records.html :: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+http://127.0.0.1:3100/login.html :: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+http://127.0.0.1:3100/login.html :: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+http://127.0.0.1:3100/login.html :: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+http://127.0.0.1:3100/login.html :: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+http://127.0.0.1:3100/login.html :: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+http://127.0.0.1:3100/login.html :: Failed to load resource: the server responded with a status of 429 (Too Many Requests)

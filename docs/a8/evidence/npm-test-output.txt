@@ -1,0 +1,38 @@
+
+> global-hospitals-backend@1.0.0 test
+> node --test test/api.test.js
+
+✔ Task 4: login returns a signed JWT and never the hash (85.2784ms)
+✔ Task 4: passwords are stored as bcrypt hashes, not plain text (0.7096ms)
+✔ Task 4: wrong password and unknown email give the same generic 401 (8.4338ms)
+✔ Task 4: protected endpoint accepts a valid token (3.924ms)
+✔ Task 4: missing, malformed, tampered, re-signed, alg=none and expired tokens are rejected (13.8381ms)
+✔ Task 5: role-based authorization (patient cannot use doctor-only endpoints) (11.1257ms)
+✔ Module 1: register a patient, then retrieve it (8.3043ms)
+✔ Task 5: server-side validation rejects bad input with field messages (6.3845ms)
+✔ Task 5: SQL injection attempts are treated as plain data (8.9879ms)
+✔ Module 2: patient books, sees only own data; doctor sees only assigned data (14.9178ms)
+✔ Task 5: users cannot act on other people's appointments (10.508ms)
+✔ Module 2: doctor patient search and patient cancel (5.467ms)
+✔ Task 5: error responses do not leak technical details (7.4689ms)
+✔ Task 4: repeated failed logins are rate limited (15.4706ms)
+✔ Task 4: logout revokes the token on the server (7.2122ms)
+✔ Task 4: changing the password enforces strength and revokes the old token (29.9961ms)
+✔ Final / Module 1: a patient can create an account and then book an appointment (29.7284ms)
+✔ Final / Module 1: sign-up validates input, refuses weak passwords and is rate limited (19.8711ms)
+✔ Final / Module 1: doctors can update a patient record (8.4501ms)
+✔ Final / Module 1: delete is limited to the registering doctor and records without history (9.7449ms)
+✔ Final / Module 1: supporting documents are checked, stored outside the web root and downloaded by doctors only (29.5392ms)
+✔ Final / Module 2: a patient can reschedule their own upcoming appointment (11.4574ms)
+✔ Final / Module 2: booking rules - strict doctor id, 180-day window, no double-booking, no cancelling past visits (10.6021ms)
+✔ Final / security: password spraying from one address is blocked (64.1597ms)
+✔ Final / security: a stolen token cannot be used to guess the current password (51.3328ms)
+✔ Final / security: passwords over 72 bytes cannot be set and never match (13.5137ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 918.4116

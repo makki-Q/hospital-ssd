@@ -1,0 +1,25 @@
+{
+  "name": "global-hospitals-backend",
+  "version": "1.0.0",
+  "description": "Backend API for the Global Hospitals semester project (Activities 6-8)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "setup-db": "node src/setup-db.js",
+    "backup": "node src/backup.js",
+    "test": "node --test test/api.test.js",
+    "security-check": "node test/security-check.js"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "12.11.1",
+    "express": "^4.22.3",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

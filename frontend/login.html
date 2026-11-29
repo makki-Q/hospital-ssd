@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://global-hospitals-api.vercel.app; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>Sign in | Global Hospitals</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="login">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Global Hospitals home">
+      <span class="brand-mark" aria-hidden="true">GH</span>
+      <span class="brand-name">Global Hospitals<small>Patient care</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#care">Our care</a>
+      <a href="login.html" aria-current="page">Sign in</a>
+      <a class="nav-action" href="signup.html">Create account</a>
+    </nav>
+  </header>
+
+  <main class="entry-layout">
+    <section class="entry-image" aria-label="Patient care">
+      <img src="hospital.jpg" alt="Hospital corridor">
+      <div class="entry-image-copy"><p class="eyebrow">Global Hospitals</p><h1>Your care,<br>in one place.</h1></div>
+    </section>
+    <section class="entry-content">
+      <p class="eyebrow eyebrow-dark">Patient and doctor access</p>
+      <h2>Welcome back.</h2>
+      <p class="entry-intro">Sign in with your demo account. You will be taken to the dashboard for your role.</p>
+      <form class="form-stack" id="login-form" novalidate>
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
+        <label for="password">Password</label>
+        <div class="password-field">
+          <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+          <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+        </div>
+        <button class="button button-dark form-submit" type="submit">Sign in <span aria-hidden="true">&#8594;</span></button>
+        <p class="form-status" id="login-status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="demo-note form-note">New patient? <a href="signup.html">Create a patient account</a>. Your email and password are checked by the hospital server, which returns a session token that expires after 30 minutes. Demo accounts are listed in the project README.</p>
+      <a class="back-link" href="index.html">&#8592; Back to home</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html">Global Hospitals</a>
+    <p>Patient appointment system</p>
+    <p class="demo-note">Demonstration only. Do not enter real health information.</p>
+  </footer>
+  <script src="security.js"></script>
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="prototype.js"></script>
+</body>
+</html>
