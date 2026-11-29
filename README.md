@@ -34,6 +34,17 @@ Node.js 20 or newer. `better-sqlite3` is pinned to 12.11.1, which ships prebuilt
 Configuration (environment variables, all optional): `PORT`, `HOST`, `DB_PATH`, `UPLOAD_DIR`, `JWT_SECRET`, `BCRYPT_ROUNDS`.
 If `JWT_SECRET` is not set, a random secret is generated on first start and kept in `backend/data/.jwt-secret` (not in source control).
 
+## Online demo
+
+- Front end (GitHub Pages): https://makki-q.github.io/hospital-ssd/
+- API (Vercel, deployed from the `backend/` folder of this repository): https://global-hospitals-api.vercel.app
+
+GitHub Pages can only host static files, so the pages served from `github.io` call the backend on Vercel
+(`frontend/config.js`); run locally, they use the same-origin API. The backend accepts cross-origin requests only from
+`https://makki-q.github.io` (`CORS_ORIGINS`). On Vercel the database lives in `/tmp` (`backend/api/index.js`), so the
+online demo starts with fresh demo data and resets when the server instance is recycled; the first request after a
+quiet period can take a few seconds.
+
 ## Demo accounts (fictional)
 
 | Role | Email | Password |
