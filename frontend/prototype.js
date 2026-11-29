@@ -249,19 +249,24 @@
     appointmentDate.min = localToday;
     appointmentDate.max = latestDate;
 
-    // The doctor list and fees come from the database, not from the page.
-    api.get('/api/doctors').then(function (r) {
-      if (r.ok) doctors = r.data.doctors; else showFatal(r.error);
-    });
-
-    specialty.addEventListener('change', function () {
-      doctor.replaceChildren(new Option('Select a doctor', '', true, true));
+    function fillDoctors() {
+      doctor.replaceChildren(new Option(doctors.length ? 'Select a doctor' : 'Loading doctors...', '', true, true));
       doctors.filter(function (item) { return item.specialty === specialty.value; }).forEach(function (item) {
         doctor.add(new Option(item.name, String(item.id)));
       });
       doctor.disabled = false;
       fee.value = 'Select a doctor';
+    }
+
+    // The doctor list and fees come from the database, not from the page. On a slow connection the user may pick
+    // a department before the list arrives, so the doctor menu is filled again once it does.
+    api.get('/api/doctors').then(function (r) {
+      if (!r.ok) { showFatal(r.error); return; }
+      doctors = r.data.doctors;
+      if (specialty.value) fillDoctors();
     });
+
+    specialty.addEventListener('change', fillDoctors);
     doctor.addEventListener('change', function () {
       var chosen = doctors.find(function (item) { return String(item.id) === doctor.value; });
       fee.value = chosen ? '$' + chosen.fee : 'Select a doctor';
