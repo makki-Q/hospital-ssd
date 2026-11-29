@@ -31,5 +31,7 @@ module.exports = {
   // the pages and the API share one origin, so no cross-origin access is allowed at all.
   corsOrigins: (process.env.CORS_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean),
   // Behind the hosting proxy, the client address comes from X-Forwarded-For (needed by the rate limiters).
-  trustProxy: process.env.TRUST_PROXY === '1'
+  trustProxy: process.env.TRUST_PROXY === '1',
+  // Online deployment: serve only the API (no static pages).
+  apiOnly: process.env.API_ONLY === '1'
 };

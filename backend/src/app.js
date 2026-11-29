@@ -45,7 +45,13 @@ function createApp(db, config) {
   });
 
   app.use('/api', (req, res) => res.status(404).json({ error: 'Not found.' }));
-  app.use(express.static(config.frontendDir, { index: 'index.html' }));
+  if (config.apiOnly) {
+    // Online deployment: the pages are on GitHub Pages, so this server only answers API requests.
+    app.get('/', (req, res) => res.json({ service: 'Global Hospitals API', status: 'ok', frontend: 'https://makki-q.github.io/hospital-ssd/' }));
+    app.use((req, res) => res.status(404).json({ error: 'Not found.' }));
+  } else {
+    app.use(express.static(config.frontendDir, { index: 'index.html' }));
+  }
 
   // Last-resort handler: details go to the server log only, never to the client.
   app.use((err, req, res, next) => {
