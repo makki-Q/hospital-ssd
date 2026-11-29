@@ -44,6 +44,15 @@ h4 { margin: 14px 0 4px; font-size: 14px; }
 <tr><td>Shared</td><td>Both</td><td><code>api.js</code>, <code>security.js</code>, <code>login.html</code></td><td><code>routes/auth.js</code>, JWT middleware, rate limiter, <code>validate.js</code>, database</td></tr>
 </table>
 
+<h3>Online deployment</h3>
+<table>
+<tr><th>Part</th><th>Link</th><th>Hosting</th></tr>
+<tr><td>Application (front end)</td><td><b>https://makki-q.github.io/hospital-ssd/</b></td><td>GitHub Pages (static files from the <code>frontend/</code> folder)</td></tr>
+<tr><td>API (backend)</td><td>https://global-hospitals-api.vercel.app</td><td>Vercel serverless function (<code>backend/api/index.js</code>), deployed from the same GitHub repository</td></tr>
+<tr><td>Source code</td><td>https://github.com/makki-Q/hospital-ssd</td><td>GitHub</td></tr>
+</table>
+<p>GitHub Pages can only serve static files, so the pages loaded from <code>github.io</code> call the API on Vercel (<code>frontend/config.js</code>; the Content Security Policy <code>connect-src</code> allows only that API). The API accepts cross-origin requests only from <code>https://makki-q.github.io</code> (CORS allow-list, other origins get 403; covered by a 27th automated test). On Vercel the SQLite database lives in temporary storage, so the online demo starts with the demo accounts and resets when the server instance is recycled. Demo logins: patient <code>ali.raza@patient.demo</code> / <code>Patient@123</code>, doctor <code>leena.joseph@doctor.demo</code> / <code>Doctor@123</code>.</p>
+
 <h3>How to run and re-test</h3>
 <p><code>cd backend</code> &rarr; <code>npm install</code> &rarr; <code>npm start</code> (open http://127.0.0.1:3000) &nbsp;&middot;&nbsp; <code>npm test</code> (26 API tests) &nbsp;&middot;&nbsp; <code>npm run security-check</code> (the 22 Part B test cases below, printed with expected and actual results). Both test commands use a temporary in-memory database, so the real data is never changed.</p>
 
